@@ -13,6 +13,10 @@
 - [8. Multi-Agent Systems](#8-multi-agent-systems)
 - [9. Context Engineering](#9-context-engineering)
 - [10. MCP & Code Execution](#10-mcp--code-execution)
+- [11. Advanced Post-Training for Code LLMs](#11-advanced-post-training-for-code-llms)
+- [12. Multi-Turn Agent Training](#12-multi-turn-agent-training)
+- [13. Multilingual Code Benchmarks](#13-multilingual-code-benchmarks)
+- [14. InfiAgent & Data Analysis Agents](#14-infiagent--data-analysis-agents)
 - [Summary](#summary-key-takeaways)
 
 ---
@@ -598,6 +602,192 @@ The field is rapidly converging on **agentic systems** that combine:
 
 ---
 
+## 11. Advanced Post-Training for Code LLMs
+
+### Post-Training Pipeline Overview
+
+```
+Base Model → SFT (Curated Code + Synthetic Instruct) → DPO/RLHF → Evaluation
+                         ↓                                ↓
+              Code Corpus Curation              Execution Feedback
+              Evol-Instruct/Self-Instruct       Preference Pairs
+```
+
+### Synthetic Instruction Data Generation
+
+| Method | Description | Key Result |
+|--------|-------------|------------|
+| **Self-Instruct** | LLM generates instruction-output pairs from seed set | Coverage but often simple |
+| **Evol-Instruct** | Mutation to increase complexity (add constraints, deepen, concretize) | More diverse & challenging |
+| **Code Evol-Instruct** | Adapted for coding domain | WizardCoder surpassed prior SOTA |
+| **Genetic-Instruct** | Mutation + crossover combining both approaches | Higher than either alone |
+| **OSS-Instruct** | Generate instructions from code snippets | Leverages existing codebases |
+
+**OpenCodeInstruct (April 2025):**
+- Largest Python instruction dataset: 5M samples
+- Seeds: 1.43M general coding instructions + 25K algorithmic questions
+- Combines Self-Instruct + Evol-Instruct strengths
+
+**Key Papers:**
+- [WizardCoder: Evol-Instruct for Code](papers/wizardcoder-evol-instruct.pdf)
+- [OpenCodeInstruct](papers/opencode-instruct.pdf)
+- [Genetic-Instruct](papers/genetic-instruct.pdf)
+
+### Execution Feedback Training
+
+**RLEF (ICML 2025)** - Reinforcement Learning from Execution Feedback:
+- End-to-end RL for iterative code refinement
+- Code evaluated on test cases → feedback as context → next attempt
+- Binary reward: passes held-out tests or not
+- **Results:** SOTA on CodeContests, 10x sample reduction
+- Generalizes to HumanEval+ and MBPP+
+- Paper: [RLEF: Grounding Code LLMs in Execution Feedback](papers/rlef-execution-feedback.pdf)
+
+**RLTF** - Reinforcement Learning from Unit Test Feedback:
+- Online RL framework with multi-granularity feedback
+- Accounts for specific error locations within code
+- Real-time data generation during training
+
+### DPO for Code Generation
+
+**Key Insights:**
+- DPO eliminates need for reward model + RL sampling
+- More stable, fewer hyperparameters than RLHF
+- Creates preference pairs from execution results
+
+**DPO vs GRPO for Code Efficiency:**
+| Method | Behavior | Finding |
+|--------|----------|---------|
+| **DPO** | Static preferences from offline data | Consistent improvement but plateaus |
+| **GRPO** | Online interaction with execution feedback | Continuously refines; PASS@1 47%→62% |
+
+> "DPO internalizes static preferences; GRPO cultivates adaptive proficiency through online interaction"
+
+**Paper:** [DPO: Your Language Model is Secretly a Reward Model](papers/dpo-original.pdf)
+
+### Reward Models: Process vs Outcome
+
+| Type | Description | Use Case |
+|------|-------------|----------|
+| **ORM** | Outcome Reward Model - final result only | Simple, sparse signal |
+| **PRM** | Process Reward Model - step-level rewards | Fine-grained supervision |
+| **Verifiable Rewards** | Binary from code execution (tests pass/fail) | Code generation |
+
+**ThinkPRM (2025):**
+- PRMs that generate reasoning before scoring
+- Outperforms discriminative PRMs
+- No need for step-level annotations
+
+**AgentPRM:**
+- Process rewards for agent actions
+- Alternative to large-scale RL
+- Improves sample efficiency
+
+**Papers:**
+- [ThinkPRM: Process Reward Models That Think](papers/thinkprm.pdf)
+- [Process Reward Models for LLM Agents](papers/process-reward-agents.pdf)
+
+---
+
+## 12. Multi-Turn Agent Training
+
+### Training Long-Context Agents
+
+**Challenge:** Stateful, multi-turn interaction with long-horizon credit assignment
+
+**Training Pipeline (2025):**
+1. **RFT** (Rejection Fine-Tuning) - filter successful trajectories
+2. **DAPO** - Direct Alignment from Policy Optimization
+3. **Result:** 72B model: 11% → 39% on SWE-bench Verified
+
+**Paper:** [Training Long-Context, Multi-Turn Software Engineering Agents](papers/multi-turn-swe-agent-training.pdf)
+
+### μCode: Multi-Turn Code Generation (Feb 2025)
+
+- Training through multi-turn execution feedback
+- Theoretical analysis with one-step recoverability
+- Learned verifiers aid generator training
+- **Results:** Outperforms leading multi-turn approaches on MBPP/HumanEval
+
+**Paper:** [μCode: Multi-Turn Code Generation Through Single-Step Rewards](papers/mucode-multi-turn.pdf)
+
+### Self-Debugging with Self-Generated Tests
+
+**Pipeline:**
+```
+Problem → Initial Code + Tests → Execute → Feedback → Revised Code
+```
+
+**Key Finding:** When model tested against erroneous self-generated tests, it may alter correct interpretations → wrongly revised program
+
+**Papers:**
+- [Revisit Self-Debugging with Self-Generated Tests](papers/self-debugging-tests.pdf)
+- [Teaching Large Language Models to Self-Debug](papers/teach-self-debug.pdf)
+
+### Multi-Agent Code Generation Results
+
+| System | HumanEval | MBPP | Key Innovation |
+|--------|-----------|------|----------------|
+| **AgentCoder** (GPT-4) | 96.3% | 91.8% | Programmer + Test Designer + Executor |
+| **CodeSIM** (GPT-4) | 94.5% | 89.7% | Simulation-driven planning |
+| **CodeCoR** (GPT-3.5) | 77.8% avg | - | Self-reflection + test pruning |
+| **MapCoder** | - | - | Retrieval + Planning + Debug cycle |
+
+**Papers:**
+- [CodeSIM: Simulation-Driven Planning and Debugging](papers/codesim.pdf)
+- [MapCoder: Multi-Agent for Competitive Programming](papers/mapcoder.pdf)
+
+---
+
+## 13. Multilingual Code Benchmarks
+
+### McEval: Massively Multilingual Code Evaluation
+
+- **40 programming languages**, 16K test samples
+- Professional developer annotation & verification
+- Tests: completion, understanding, generation
+
+**Key Findings:**
+- Models perform better on high-resource languages (OOP, multi-paradigm)
+- Worse on low-resource (functional, procedural)
+- Large gap between open-source and GPT-4 for multilingual
+
+**Paper:** [McEval: Massively Multilingual Code Evaluation](papers/mceval-multilingual.pdf)
+
+### Comparison: McEval vs MultiPL-E
+
+| Aspect | McEval | MultiPL-E |
+|--------|--------|-----------|
+| Languages | 40 | ~18 |
+| Data Source | Professional annotation | Translated from Python |
+| Data Quality | Native per-language | Translation artifacts |
+| Contamination | Lower risk | Higher risk |
+
+---
+
+## 14. InfiAgent & Data Analysis Agents
+
+### InfiAgent-DABench (ICML 2024)
+
+First benchmark for LLM agents on data analysis:
+- **603 questions** from 124 CSV files
+- End-to-end evaluation with execution environment
+- Format-prompting for automatic evaluation
+
+**Framework:**
+- ReAct pipeline by default
+- Python sandbox (Docker-based)
+- API calls + local inference support
+
+**Key Results:**
+- Benchmarked 34 LLMs
+- DAAgent surpasses GPT-3.5 by 3.9%
+
+**Paper:** [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](papers/infiagent-dabench.pdf)
+**GitHub:** https://github.com/InfiAgent/InfiAgent
+
+---
+
 ## All Papers (Downloaded)
 
 ### Pretraining & Models
@@ -664,24 +854,63 @@ The field is rapidly converging on **agentic systems** that combine:
 | AgentCoder | [agentcoder.pdf](papers/agentcoder.pdf) |
 | RepairAgent | [repairagent.pdf](papers/repairagent.pdf) |
 | MetaGPT | [metagpt.pdf](papers/metagpt.pdf) |
+| MapCoder | [mapcoder.pdf](papers/mapcoder.pdf) |
+| CodeSIM | [codesim.pdf](papers/codesim.pdf) |
+
+### Post-Training & Synthetic Data
+| Paper | File |
+|-------|------|
+| DPO Original | [dpo-original.pdf](papers/dpo-original.pdf) |
+| RLEF: Execution Feedback | [rlef-execution-feedback.pdf](papers/rlef-execution-feedback.pdf) |
+| WizardCoder: Evol-Instruct | [wizardcoder-evol-instruct.pdf](papers/wizardcoder-evol-instruct.pdf) |
+| OpenCodeInstruct | [opencode-instruct.pdf](papers/opencode-instruct.pdf) |
+| Genetic-Instruct | [genetic-instruct.pdf](papers/genetic-instruct.pdf) |
+| ThinkPRM | [thinkprm.pdf](papers/thinkprm.pdf) |
+| Process Reward for Agents | [process-reward-agents.pdf](papers/process-reward-agents.pdf) |
+
+### Multi-Turn & Self-Debugging
+| Paper | File |
+|-------|------|
+| μCode Multi-Turn | [mucode-multi-turn.pdf](papers/mucode-multi-turn.pdf) |
+| Multi-Turn SWE Agent Training | [multi-turn-swe-agent-training.pdf](papers/multi-turn-swe-agent-training.pdf) |
+| Self-Debugging with Tests | [self-debugging-tests.pdf](papers/self-debugging-tests.pdf) |
+| Teaching Self-Debug | [teach-self-debug.pdf](papers/teach-self-debug.pdf) |
+
+### Multilingual & Data Analysis
+| Paper | File |
+|-------|------|
+| McEval: Multilingual Code Eval | [mceval-multilingual.pdf](papers/mceval-multilingual.pdf) |
+| InfiAgent-DABench | [infiagent-dabench.pdf](papers/infiagent-dabench.pdf) |
 
 ---
 
 ## External Resources
 
 ### GitHub Repositories
+
+**Code LLM Research:**
 - [Awesome Code LLM](https://github.com/codefuse-ai/Awesome-Code-LLM) - Curated list of code LLM research
+- [LLM Synthetic Data](https://github.com/pengr/LLM-Synthetic-Data) - Synthetic data for LLMs (updated July 2025)
+- [DPO Survey](https://github.com/Mr-Loevan/DPO-Survey) - Comprehensive DPO variants survey
+
+**RLHF & RL:**
 - [Awesome RLHF](https://github.com/opendilab/awesome-RLHF) - RLHF resources
 - [Awesome RL for LRMs](https://github.com/TsinghuaC3I/Awesome-RL-for-LRMs) - RL for Large Reasoning Models
+- [RLHFlow Reward Modeling](https://github.com/RLHFlow/RLHF-Reward-Modeling) - Recipes for training reward models
 - [Awesome Inference Time Scaling](https://github.com/ThreeSR/Awesome-Inference-Time-Scaling) - Test-time compute papers
-- [LLM Synthetic Data](https://github.com/pengr/LLM-Synthetic-Data) - Synthetic data for LLMs
+
+**Agent Frameworks:**
 - [LLM Agent Survey](https://github.com/xinzhel/LLM-Agent-Survey) - Survey on LLM Agents (CoLing 2025)
 - [Agent Memory Paper List](https://github.com/Shichun-Liu/Agent-Memory-Paper-List) - Memory in AI Agents survey
+- [CodeAct](https://github.com/xingyaoww/code-act) - Code as action space (ICML 2024)
+- [Search-R1](https://github.com/PeterGriffinJin/Search-R1) - Search-augmented reasoning
+- [InfiAgent](https://github.com/InfiAgent/InfiAgent) - Data Analysis Agents (ICML 2024)
+
+**Benchmarks:**
 - [TAU-bench](https://github.com/sierra-research/tau-bench) - Tool-Agent-User benchmark
 - [BFCL](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard) - Berkeley Function Calling
 - [Aider Polyglot Benchmark](https://github.com/Aider-AI/polyglot-benchmark) - Multi-language coding benchmark
-- [CodeAct](https://github.com/xingyaoww/code-act) - Code as action space
-- [Search-R1](https://github.com/PeterGriffinJin/Search-R1) - Search-augmented reasoning
+- [McEval](https://mceval.github.io/) - 40-language multilingual code evaluation
 
 ### Blogs & Articles
 - [The State of LLMs 2025](https://magazine.sebastianraschka.com/p/state-of-llms-2025) - Sebastian Raschka
