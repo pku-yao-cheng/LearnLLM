@@ -84,6 +84,7 @@ class DPOLoss(nn.Module):
         self.beta = config.beta
         self.label_smoothing = config.label_smoothing
         self.loss_type = config.loss_type
+        self.reference_free = config.reference_free
 
     def forward(
         self,
@@ -99,17 +100,33 @@ class DPOLoss(nn.Module):
             policy_chosen_logps: 策略模型对chosen响应的对数概率 [batch_size]
             policy_rejected_logps: 策略模型对rejected响应的对数概率 [batch_size]
             reference_chosen_logps: 参考模型对chosen响应的对数概率 [batch_size]
+                                    (在reference_free模式下会被忽略)
             reference_rejected_logps: 参考模型对rejected响应的对数概率 [batch_size]
+                                      (在reference_free模式下会被忽略)
 
         Returns:
             loss: DPO损失值
             chosen_rewards: chosen响应的隐式奖励
             rejected_rewards: rejected响应的隐式奖励
         """
+        # 输入验证
+        assert policy_chosen_logps.dim() == 1, "policy_chosen_logps must be 1D [batch_size]"
+        assert policy_rejected_logps.dim() == 1, "policy_rejected_logps must be 1D [batch_size]"
+        assert policy_chosen_logps.shape == policy_rejected_logps.shape, \
+            "chosen and rejected must have same batch size"
+
         # 计算隐式奖励: r = β * (log π(y|x) - log π_ref(y|x))
         # 这里的"奖励"实际上是策略相对于参考模型的对数概率比
-        chosen_rewards = self.beta * (policy_chosen_logps - reference_chosen_logps)
-        rejected_rewards = self.beta * (policy_rejected_logps - reference_rejected_logps)
+        if self.reference_free:
+            # Reference-free模式：不使用参考模型，直接使用策略模型的对数概率
+            # r = β * log π(y|x)
+            chosen_rewards = self.beta * policy_chosen_logps
+            rejected_rewards = self.beta * policy_rejected_logps
+        else:
+            # 标准DPO：使用参考模型
+            # r = β * (log π(y|x) - log π_ref(y|x))
+            chosen_rewards = self.beta * (policy_chosen_logps - reference_chosen_logps)
+            rejected_rewards = self.beta * (policy_rejected_logps - reference_rejected_logps)
 
         # 奖励差异: Δr = r_w - r_l
         reward_diff = chosen_rewards - rejected_rewards
@@ -280,10 +297,13 @@ class SimpleLanguageModel(nn.Module):
         if attention_mask is not None:
             shift_mask = attention_mask[:, 1:].contiguous()
             target_log_probs = target_log_probs * shift_mask
-            # 对每个样本求和得到总对数概率
-            sequence_log_probs = target_log_probs.sum(dim=-1)
+            # 对每个样本求平均对数概率（除以有效token数）
+            # 这样可以避免长序列和短序列之间的偏差
+            num_valid_tokens = shift_mask.sum(dim=-1).clamp(min=1e-8)
+            sequence_log_probs = target_log_probs.sum(dim=-1) / num_valid_tokens
         else:
-            sequence_log_probs = target_log_probs.sum(dim=-1)
+            # 没有mask时，对所有位置求平均
+            sequence_log_probs = target_log_probs.mean(dim=-1)
 
         return sequence_log_probs
 
@@ -301,6 +321,10 @@ class DPOTrainer:
     Usage:
         trainer = DPOTrainer(model, tokenizer, config)
         trainer.train(preference_data, num_epochs=3)
+
+    Note:
+        当使用reference_free=True时，不会创建参考模型的副本，节省一半的内存。
+        但这可能导致策略模型偏离初始行为更远。
     """
 
     def __init__(
@@ -309,24 +333,32 @@ class DPOTrainer:
         tokenizer: Any,  # 可以是任何分词器
         config: DPOConfig,
         learning_rate: float = 1e-5,
+        max_grad_norm: float = 1.0,
         device: str = "cpu",
     ):
         self.device = device
         self.config = config
+        self.max_grad_norm = max_grad_norm
 
         # 策略模型（要训练的）
         self.policy_model = model.to(device)
 
-        # 参考模型（固定的）- 深拷贝策略模型
-        self.reference_model = copy.deepcopy(model).to(device)
-        self.reference_model.eval()
-        for param in self.reference_model.parameters():
-            param.requires_grad = False
+        # 参考模型（固定的）- 仅在非reference_free模式下创建
+        if not config.reference_free:
+            # 深拷贝策略模型作为参考模型
+            # 注意：这会使内存使用翻倍
+            self.reference_model = copy.deepcopy(model).to(device)
+            self.reference_model.eval()
+            for param in self.reference_model.parameters():
+                param.requires_grad = False
+        else:
+            # Reference-free模式：不需要参考模型
+            self.reference_model = None
 
         self.tokenizer = tokenizer
 
         # DPO损失函数
-        self.dpo_loss = DPOLoss(config)
+        self.dpo_loss = DPOLoss(config).to(device)
 
         # 优化器
         self.optimizer = torch.optim.AdamW(
@@ -361,9 +393,22 @@ class DPOTrainer:
             rejected_mask: rejected序列的attention mask
 
         Returns:
-            metrics: 训练指标字典
+            metrics: 训练指标字典，包含:
+                - loss: DPO损失值
+                - accuracy: 模型正确偏好chosen的比例
+                - chosen_reward: chosen响应的平均隐式奖励
+                - rejected_reward: rejected响应的平均隐式奖励
+                - reward_margin: 平均奖励差距 (chosen - rejected)
         """
         self.policy_model.train()
+
+        # 将输入移动到正确的设备
+        prompt_chosen_ids = prompt_chosen_ids.to(self.device)
+        prompt_rejected_ids = prompt_rejected_ids.to(self.device)
+        if chosen_mask is not None:
+            chosen_mask = chosen_mask.to(self.device)
+        if rejected_mask is not None:
+            rejected_mask = rejected_mask.to(self.device)
 
         # 计算策略模型的对数概率
         policy_chosen_logps = self.compute_log_probs(
@@ -380,19 +425,25 @@ class DPOTrainer:
         )
 
         # 计算参考模型的对数概率（不需要梯度）
-        with torch.no_grad():
-            reference_chosen_logps = self.compute_log_probs(
-                self.reference_model,
-                prompt_chosen_ids,
-                prompt_chosen_ids,
-                chosen_mask
-            )
-            reference_rejected_logps = self.compute_log_probs(
-                self.reference_model,
-                prompt_rejected_ids,
-                prompt_rejected_ids,
-                rejected_mask
-            )
+        if self.config.reference_free:
+            # Reference-free模式：使用零作为参考对数概率
+            reference_chosen_logps = torch.zeros_like(policy_chosen_logps)
+            reference_rejected_logps = torch.zeros_like(policy_rejected_logps)
+        else:
+            # 标准DPO：计算参考模型的对数概率
+            with torch.no_grad():
+                reference_chosen_logps = self.compute_log_probs(
+                    self.reference_model,
+                    prompt_chosen_ids,
+                    prompt_chosen_ids,
+                    chosen_mask
+                )
+                reference_rejected_logps = self.compute_log_probs(
+                    self.reference_model,
+                    prompt_rejected_ids,
+                    prompt_rejected_ids,
+                    rejected_mask
+                )
 
         # 计算DPO损失
         loss, chosen_rewards, rejected_rewards = self.dpo_loss(
@@ -405,6 +456,13 @@ class DPOTrainer:
         # 反向传播
         self.optimizer.zero_grad()
         loss.backward()
+
+        # 梯度裁剪，防止梯度爆炸
+        torch.nn.utils.clip_grad_norm_(
+            self.policy_model.parameters(),
+            max_norm=self.max_grad_norm
+        )
+
         self.optimizer.step()
 
         # 计算准确率：chosen奖励 > rejected奖励的比例
@@ -841,6 +899,7 @@ def example_5_reference_free_dpo():
     示例5：无参考模型的DPO变体
 
     展示如何在没有参考模型的情况下使用DPO
+    Reference-free DPO可以节省一半的内存（不需要存储参考模型）
     """
     print("\n" + "=" * 70)
     print("Example 5: Reference-Free DPO")
@@ -848,7 +907,16 @@ def example_5_reference_free_dpo():
 
     print("\nIn reference-free DPO, we set reference log probs to 0:")
     print("  r = β * log π(y|x)  (instead of β * (log π(y|x) - log π_ref(y|x)))")
-    print("\nThis simplifies training but may lead to more drift from initial behavior.")
+    print("\nBenefits:")
+    print("  - Saves ~50% memory (no reference model copy needed)")
+    print("  - Simpler training setup")
+    print("\nDrawbacks:")
+    print("  - May lead to more drift from initial behavior")
+    print("  - Less stable training in some cases")
+
+    # 演示1：DPOLoss层面的reference-free
+    print("\n" + "-" * 40)
+    print("Demo 1: DPOLoss with reference_free=True")
 
     config = DPOConfig(beta=0.1, loss_type="sigmoid", reference_free=True)
     dpo_loss = DPOLoss(config)
@@ -857,20 +925,49 @@ def example_5_reference_free_dpo():
     policy_chosen = torch.tensor([-1.5, -2.0, -1.8])
     policy_rejected = torch.tensor([-2.5, -3.0, -2.2])
 
-    # 参考模型对数概率设为0（reference-free）
-    ref_chosen = torch.zeros_like(policy_chosen)
-    ref_rejected = torch.zeros_like(policy_rejected)
+    # 参考模型对数概率会被忽略（因为reference_free=True）
+    ref_chosen = torch.tensor([999.0, 999.0, 999.0])  # 这些值会被忽略
+    ref_rejected = torch.tensor([999.0, 999.0, 999.0])
 
     loss, chosen_r, rejected_r = dpo_loss(
         policy_chosen, policy_rejected, ref_chosen, ref_rejected
     )
 
-    print("\nReference-Free DPO Results:")
-    print(f"  Policy chosen log probs:   {policy_chosen.tolist()}")
+    print(f"\n  Policy chosen log probs:   {policy_chosen.tolist()}")
     print(f"  Policy rejected log probs: {policy_rejected.tolist()}")
+    print(f"  (Reference log probs are ignored in reference_free mode)")
     print(f"  Loss: {loss.item():.4f}")
-    print(f"  Chosen rewards:   {chosen_r.tolist()}")
-    print(f"  Rejected rewards: {rejected_r.tolist()}")
+    print(f"  Chosen rewards:   {[f'{r:.4f}' for r in chosen_r.tolist()]}")
+    print(f"  Rejected rewards: {[f'{r:.4f}' for r in rejected_r.tolist()]}")
+
+    # 演示2：DPOTrainer层面的reference-free（节省内存）
+    print("\n" + "-" * 40)
+    print("Demo 2: DPOTrainer with reference_free=True (saves memory)")
+
+    tokenizer = SimpleTokenizer()
+    model = SimpleLanguageModel(
+        vocab_size=len(tokenizer),
+        d_model=64,
+        n_heads=2,
+        n_layers=1,
+        max_seq_len=32,
+    )
+
+    # 计算模型参数量
+    num_params = sum(p.numel() for p in model.parameters())
+
+    # 使用reference_free=True创建trainer
+    config_ref_free = DPOConfig(beta=0.1, reference_free=True)
+    trainer_ref_free = DPOTrainer(
+        model=model,
+        tokenizer=tokenizer,
+        config=config_ref_free,
+        device="cpu"
+    )
+
+    print(f"\n  Model parameters: {num_params:,}")
+    print(f"  Reference model: {trainer_ref_free.reference_model}")
+    print(f"  Memory saved: ~{num_params * 4 / 1024:.1f} KB (no reference model copy)")
 
 
 def run_all_examples():
