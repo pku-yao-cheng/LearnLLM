@@ -51,12 +51,31 @@ Understanding SOTA code model architectures and training.
 
 | Priority | Paper | Citation | Why Important |
 |----------|-------|----------|---------------|
+| **P1** | DeepSeek-R1 | DeepSeek-AI "DeepSeek-R1: Incentivizing Reasoning Capability" Nature 2025 | GRPO without SFT, reasoning emerges from pure RL |
 | **P1** | DeepSeek-Coder-V2 | Zhu et al. "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence" arXiv 2024 | MoE architecture, 338 languages, 128K context |
 | **P1** | Qwen3 | Qwen Team "Qwen3 Technical Report" arXiv 2025 | Unified thinking/fast mode, 36T tokens training |
 | **P2** | Qwen2.5-Coder | Hui et al. "Qwen2.5-Coder Technical Report" arXiv 2024 | 88.4% HumanEval with 7B model |
+| **P2** | Seed-Coder | ByteDance "Seed-Coder: Reasoning-Aware Code Pretraining" arXiv 2025 | Reasoning-integrated pretraining |
 | **P3** | Synthetic Continued Pretraining | Guu et al. "Synthetic Continued Pretraining" ICLR 2025 | EntiGraph for synthetic data |
 
-**Read order:** DeepSeek-Coder-V2 → Qwen3 → Qwen2.5-Coder
+**Read order:** DeepSeek-R1 → DeepSeek-Coder-V2 → Qwen3 → Qwen2.5-Coder
+
+---
+
+## 3.5 Agent Foundations (P1-P2)
+
+Seminal papers that established modern LLM agent paradigms.
+
+| Priority | Paper | Citation | Why Important |
+|----------|-------|----------|---------------|
+| **P1** | Toolformer | Schick et al. "Toolformer: Language Models Can Teach Themselves to Use Tools" ICLR 2023 | Foundation for self-taught tool use |
+| **P1** | Voyager | Wang et al. "Voyager: An Open-Ended Embodied Agent with LLMs" NeurIPS 2023 | Lifelong learning agent with skill library |
+| **P2** | PaLM-E | Driess et al. "PaLM-E: An Embodied Multimodal Language Model" ICML 2023 | Embodied multimodal for robotics |
+| **P2** | ToolRL | Qian et al. "ToolRL: Reward is All Tool Learning Needs" NeurIPS 2025 | Reward design for tool use with GRPO |
+| **P2** | ToRL | "ToRL: Tool-Integrated Reinforcement Learning" arXiv 2025 | RL for learning tool integration |
+| **P3** | WebDancer | Wu et al. "WebDancer: Autonomous Information Seeking Agency" arXiv 2025 | 4-stage web agent training with DAPO |
+
+**Read order:** Toolformer → Voyager → ToolRL → ToRL
 
 ---
 
@@ -90,6 +109,21 @@ For your verification and retry work.
 | **P3** | RepairAgent | Bouzenia et al. "RepairAgent: An Autonomous, LLM-Based Agent for Program Repair" ICSE 2025 | 164 correct fixes autonomously |
 
 **Read order:** Teaching Self-Debug → Self-Debugging Tests
+
+---
+
+## 5.5 Multi-Turn Agent Training (P1-P2)
+
+Critical for training agents with extended interactions.
+
+| Priority | Paper | Citation | Why Important |
+|----------|-------|----------|---------------|
+| **P1** | MURPHY | "MURPHY: Multi-Turn GRPO for Code Agents" arXiv 2025 | Extends GRPO to multi-turn scenarios |
+| **P1** | RAGEN | Wang et al. "RAGEN: Understanding Self-Evolution in LLM Agents" arXiv 2025 | StarPO framework, "Echo Trap" discovery |
+| **P2** | Multi-turn SWE Training | "Training Long-Context, Multi-Turn Software Engineering Agents" arXiv 2025 | RFT+DAPO: 11%→39% SWE-bench |
+| **P2** | μCode | Jain et al. "Multi-Turn Code Generation Through Single-Step Rewards" arXiv 2025 | Theoretical analysis of multi-turn training |
+
+**Read order:** μCode → MURPHY → RAGEN
 
 ---
 
@@ -184,25 +218,30 @@ For comprehensive understanding and literature review.
 
 ---
 
-## Quick Reference: Top 15 Must-Read Papers
+## Quick Reference: Top 20 Must-Read Papers
 
 | Rank | Paper | Area | File |
 |------|-------|------|------|
-| 1 | DPO | Post-training | [dpo-original.pdf](papers/dpo-original.pdf) |
-| 2 | ReAct | Reasoning | [react.pdf](papers/react.pdf) |
-| 3 | CodeAct | Agents | [codeact.pdf](papers/codeact.pdf) |
-| 4 | RLEF | Post-training | [rlef-execution-feedback.pdf](papers/rlef-execution-feedback.pdf) |
-| 5 | WizardCoder | Synthetic Data | [wizardcoder-evol-instruct.pdf](papers/wizardcoder-evol-instruct.pdf) |
-| 6 | OpenHands | Agents | [openhands.pdf](papers/openhands.pdf) |
-| 7 | DeepSeek-Coder-V2 | Models | [deepseek-coder-v2.pdf](papers/deepseek-coder-v2.pdf) |
-| 8 | SWE-agent | Agents | [swe-agent.pdf](papers/swe-agent.pdf) |
-| 9 | Agentless | Agents | [agentless.pdf](papers/agentless.pdf) |
-| 10 | TAU-bench | Evaluation | [tau-bench.pdf](papers/tau-bench.pdf) |
-| 11 | Qwen3 | Models | [qwen3-technical-report.pdf](papers/qwen3-technical-report.pdf) |
-| 12 | AgentCoder | Multi-Agent | [agentcoder.pdf](papers/agentcoder.pdf) |
-| 13 | McEval | Evaluation | [mceval-multilingual.pdf](papers/mceval-multilingual.pdf) |
-| 14 | Reflexion | Reasoning | [reflexion.pdf](papers/reflexion.pdf) |
-| 15 | μCode | Multi-Turn | [mucode-multi-turn.pdf](papers/mucode-multi-turn.pdf) |
+| 1 | DeepSeek-R1 | RL/Reasoning | [deepseek-r1.pdf](papers/deepseek-r1.pdf) |
+| 2 | DPO | Post-training | [dpo-original.pdf](papers/dpo-original.pdf) |
+| 3 | ReAct | Reasoning | [react.pdf](papers/react.pdf) |
+| 4 | CodeAct | Agents | [codeact.pdf](papers/codeact.pdf) |
+| 5 | RLEF | Post-training | [rlef-execution-feedback.pdf](papers/rlef-execution-feedback.pdf) |
+| 6 | WizardCoder | Synthetic Data | [wizardcoder-evol-instruct.pdf](papers/wizardcoder-evol-instruct.pdf) |
+| 7 | OpenHands | Agents | [openhands.pdf](papers/openhands.pdf) |
+| 8 | DeepSeek-Coder-V2 | Models | [deepseek-coder-v2.pdf](papers/deepseek-coder-v2.pdf) |
+| 9 | Toolformer | Tool Use | [toolformer.pdf](papers/toolformer.pdf) |
+| 10 | SWE-agent | Agents | [swe-agent.pdf](papers/swe-agent.pdf) |
+| 11 | Agentless | Agents | [agentless.pdf](papers/agentless.pdf) |
+| 12 | TAU-bench | Evaluation | [tau-bench.pdf](papers/tau-bench.pdf) |
+| 13 | MURPHY | Multi-Turn RL | [murphy-multi-turn-grpo.pdf](papers/murphy-multi-turn-grpo.pdf) |
+| 14 | RAGEN | Agent RL | [ragen-multi-turn-rl.pdf](papers/ragen-multi-turn-rl.pdf) |
+| 15 | Qwen3 | Models | [qwen3-technical-report.pdf](papers/qwen3-technical-report.pdf) |
+| 16 | ToolRL | Tool Learning | [toolrl.pdf](papers/toolrl.pdf) |
+| 17 | Voyager | Embodied Agents | [voyager.pdf](papers/voyager.pdf) |
+| 18 | McEval | Evaluation | [mceval-multilingual.pdf](papers/mceval-multilingual.pdf) |
+| 19 | Reflexion | Reasoning | [reflexion.pdf](papers/reflexion.pdf) |
+| 20 | μCode | Multi-Turn | [mucode-multi-turn.pdf](papers/mucode-multi-turn.pdf) |
 
 ---
 
@@ -245,5 +284,40 @@ These are lower priority given your experience level:
   author={Rafailov, Rafael and Sharma, Archit and Mitchell, Eric and others},
   booktitle={NeurIPS},
   year={2023}
+}
+
+@article{deepseek2025r1,
+  title={DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning},
+  author={DeepSeek-AI},
+  journal={Nature},
+  year={2025}
+}
+
+@article{wang2023voyager,
+  title={Voyager: An Open-Ended Embodied Agent with Large Language Models},
+  author={Wang, Guanzhi and Xie, Yuqi and Jiang, Yunfan and others},
+  journal={arXiv:2305.16291},
+  year={2023}
+}
+
+@inproceedings{schick2023toolformer,
+  title={Toolformer: Language Models Can Teach Themselves to Use Tools},
+  author={Schick, Timo and Dwivedi-Yu, Jane and Dessì, Roberto and others},
+  booktitle={ICLR},
+  year={2023}
+}
+
+@inproceedings{qian2025toolrl,
+  title={ToolRL: Reward is All Tool Learning Needs},
+  author={Qian, Cheng and others},
+  booktitle={NeurIPS},
+  year={2025}
+}
+
+@article{wang2025ragen,
+  title={RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning},
+  author={Wang, Zihan and Wang, Kangrui and Wang, Qineng and others},
+  journal={arXiv:2504.20073},
+  year={2025}
 }
 ```

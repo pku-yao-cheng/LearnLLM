@@ -1,23 +1,73 @@
 # Deep Research: Latest Important Work on Code LLMs (2024-2025)
 
-> Research compiled: January 2025
+> Research compiled: January 2025 | Updated with 60+ papers
 
 ## Table of Contents
+- [0. Code LLM Timeline (2021-2025)](#0-code-llm-timeline-2021-2025)
 - [1. Pretraining](#1-pretraining)
 - [2. Supervised Fine-Tuning (SFT)](#2-supervised-fine-tuning-sft)
 - [3. RLHF & Reinforcement Learning](#3-rlhf--reinforcement-learning)
 - [4. Evaluation & Benchmarks](#4-evaluation--benchmarks)
 - [5. Agentic Coding](#5-agentic-coding)
 - [6. Reasoning Paradigms](#6-reasoning-paradigms)
-- [7. Memory & Context Management](#7-memory--context-management)
-- [8. Multi-Agent Systems](#8-multi-agent-systems)
-- [9. Context Engineering](#9-context-engineering)
-- [10. MCP & Code Execution](#10-mcp--code-execution)
-- [11. Advanced Post-Training for Code LLMs](#11-advanced-post-training-for-code-llms)
-- [12. Multi-Turn Agent Training](#12-multi-turn-agent-training)
-- [13. Multilingual Code Benchmarks](#13-multilingual-code-benchmarks)
-- [14. InfiAgent & Data Analysis Agents](#14-infiagent--data-analysis-agents)
+- [7. Agent Foundations](#7-agent-foundations)
+- [8. Memory & Context Management](#8-memory--context-management)
+- [9. Multi-Agent Systems](#9-multi-agent-systems)
+- [10. Context Engineering](#10-context-engineering)
+- [11. MCP & Code Execution](#11-mcp--code-execution)
+- [12. Advanced Post-Training for Code LLMs](#12-advanced-post-training-for-code-llms)
+- [13. Multi-Turn Agent Training](#13-multi-turn-agent-training)
+- [14. Multilingual Code Benchmarks](#14-multilingual-code-benchmarks)
+- [15. InfiAgent & Data Analysis Agents](#15-infiagent--data-analysis-agents)
+- [16. Learning Resources](#16-learning-resources)
 - [Summary](#summary-key-takeaways)
+
+---
+
+## 0. Code LLM Timeline (2021-2025)
+
+### Evolution of Code LLMs
+
+```
+2021: HumanEval (OpenAI) - First code benchmark
+      Codex - GPT-3 for code, GitHub Copilot
+
+2022: CodeGen (Salesforce) - Multi-turn program synthesis
+      AlphaCode (DeepMind) - Competitive programming
+      StarCoder begins development
+
+2023: StarCoder, WizardCoder (Evol-Instruct)
+      CodeLlama - Meta's code foundation model
+      DeepSeek-Coder V1 - 2T tokens, 1B-33B params
+      Voyager (NVIDIA) - First LLM-powered Minecraft agent
+      Toolformer (Meta) - Self-taught tool use
+      ReAct, Tree of Thoughts, Reflexion papers
+
+2024: DeepSeek-Coder V2 - MoE, 338 languages, 128K context
+      DeepSeek V3 - 685B params, $5.5M training cost
+      Qwen2.5-Coder - 88.4% HumanEval (7B model)
+      CodeAct (ICML) - Code as unified action space
+      OpenHands (ICLR 2025) - Open-source agent platform
+      SWE-agent - Agent-computer interfaces
+      TAU-bench, BFCL v3 benchmarks
+
+2025: DeepSeek R1 - GRPO without SFT, reasoning emerges
+      Qwen3 - Unified thinking modes, 36T tokens
+      Qwen3-Coder - 480B MoE, 69.6% SWE-bench
+      Claude Code, OpenAI Codex agents
+      RLEF - Execution feedback RL
+      MURPHY - Multi-turn GRPO
+      MCP ecosystem explosion (8M+ downloads)
+```
+
+### Key Paradigm Shifts
+
+| Era | Focus | Key Technique |
+|-----|-------|---------------|
+| 2021-2022 | "Can it code?" | Pretraining on code |
+| 2023 | "Can it reason?" | Chain-of-thought, ReAct |
+| 2024 | "Can it agent?" | Tool use, multi-turn |
+| 2025 | "Can it work?" | RLVR, execution feedback, SWE-bench |
 
 ---
 
@@ -118,6 +168,29 @@ SFT (instruction tuning) bridges the gap between next-word prediction and follow
 - DeepSeek R1 paper (January 2025) showed reasoning emerges from pure RL
 - "Most capability progress of 2025 came from RLVR"
 
+### DeepSeek-R1: GRPO Without SFT
+
+**Key Insight:** Reasoning capabilities can emerge purely from RL without SFT
+
+**Training Pipeline:**
+```
+Base Model → Cold-Start SFT (minimal) → GRPO → Distillation
+```
+
+**GRPO (Group Relative Policy Optimization):**
+- Uses group of outputs to estimate baseline (no critic network needed)
+- Compares rewards within a group of sampled responses
+- More stable than PPO for language models
+- Enables longer RL training runs
+
+**DeepSeek-R1 Key Findings:**
+1. Long CoT reasoning emerges naturally through RL
+2. Self-verification, reflection, and correction emerge without explicit training
+3. "Aha moment": Model discovers reasoning patterns autonomously
+4. Distillation can transfer reasoning to smaller models (1.5B-70B)
+
+**Paper:** [DeepSeek-R1: Incentivizing Reasoning Capability](papers/deepseek-r1.pdf)
+
 ### Key RL Methods for Code LLMs
 
 | Method | Description |
@@ -126,6 +199,7 @@ SFT (instruction tuning) bridges the gap between next-word prediction and follow
 | **DPO** | Direct Preference Optimization - bypasses explicit reward modeling, simpler loss function |
 | **GRPO** | Group Relative Policy Optimization (DeepSeek) - uses intra-group feedback differences |
 | **TTRL** | Test-Time RL - trains on unlabeled data using model priors |
+| **DAPO** | Decoupled Clip and Dynamic Sampling - used in WebDancer |
 
 ### 2025 Advancements
 
@@ -361,7 +435,81 @@ Search-augmented reasoning with RL:
 
 ---
 
-## 7. Memory & Context Management
+## 7. Agent Foundations
+
+### Seminal Agent Papers
+
+These papers established the foundations for modern LLM agents.
+
+| Paper | Year | Key Contribution |
+|-------|------|------------------|
+| **PaLM-E** | 2023 | Embodied multimodal LLM for robotics |
+| **Toolformer** | 2023 | Self-taught tool API usage |
+| **ReAct** | 2023 | Reasoning + Acting interleaving |
+| **Reflexion** | 2023 | Verbal reinforcement learning |
+| **Voyager** | 2023 | Open-ended Minecraft agent with skill library |
+| **Tree of Thoughts** | 2023 | Deliberate tree search for reasoning |
+| **CodeAct** | 2024 | Code as unified action space |
+
+### PaLM-E: Embodied Multimodal Language Model
+
+**Key Innovation:** Inject continuous sensor data into language model embedding space
+
+- 562B parameters (540B PaLM + 22B ViT)
+- Multi-modal sentences interleave text and visual encodings
+- End-to-end training for robot manipulation planning
+- Positive transfer across visual-language and embodied tasks
+
+**Paper:** [PaLM-E: An Embodied Multimodal Language Model](papers/palm-e-embodied.pdf)
+
+### Toolformer: Self-Taught Tool Use
+
+**Key Innovation:** LLMs teach themselves to use external APIs
+
+- Self-supervised learning with API call annotations
+- Tools: calculator, Q&A, search engines, translation, calendar
+- GPT-J 6.7B outperforms larger GPT-3 on many tasks
+- Foundation for modern function calling
+
+**Paper:** [Toolformer: Language Models Can Teach Themselves to Use Tools](papers/toolformer.pdf)
+
+### Voyager: Minecraft Lifelong Learning Agent
+
+**Three Key Components:**
+1. **Automatic curriculum** - maximizes exploration
+2. **Skill library** - executable code stored and retrieved
+3. **Iterative prompting** - environment feedback + self-verification
+
+**Results:**
+- 3.1x more unique items than prior SOTA
+- 15.3x faster tech tree progression
+- Skills transfer to new Minecraft worlds
+
+**Paper:** [Voyager: An Open-Ended Embodied Agent with LLMs](papers/voyager.pdf)
+
+### Tool RL: Reward Design for Tool Learning
+
+**ToolRL (NeurIPS 2025):**
+- First comprehensive study on reward design for tool use
+- Explores reward types, scales, granularity, temporal dynamics
+- 17% improvement over base models, 15% over SFT
+- Uses GRPO for training
+
+**Paper:** [ToolRL: Reward is All Tool Learning Needs](papers/toolrl.pdf)
+**Code:** https://github.com/qiancheng0/ToolRL
+
+### ToRL: Tool-Integrated Reasoning
+
+**Key Approach:**
+- Scaling test-time compute with tool integration
+- RL for learning when and how to call tools
+- Combines reasoning with external tool execution
+
+**Paper:** [ToRL: Tool-Integrated Reinforcement Learning](papers/torl-tool-rl.pdf)
+
+---
+
+## 8. Memory & Context Management
 
 ### Memory Architecture Types
 
@@ -711,6 +859,45 @@ Base Model → SFT (Curated Code + Synthetic Instruct) → DPO/RLHF → Evaluati
 
 **Paper:** [μCode: Multi-Turn Code Generation Through Single-Step Rewards](papers/mucode-multi-turn.pdf)
 
+### MURPHY: Multi-Turn GRPO (2025)
+
+**Key Innovation:** Extends GRPO to multi-turn agent scenarios
+
+- Addresses long-horizon credit assignment
+- Multi-turn reward aggregation strategies
+- Training stability techniques for extended trajectories
+- Applicable to code agents with iterative refinement
+
+**Paper:** [MURPHY: Multi-Turn RL for Code Agents](papers/murphy-multi-turn-grpo.pdf)
+
+### RAGEN: Multi-Turn RL for LLM Agents (2025)
+
+**StarPO Framework:** State-Thinking-Actions-Reward Policy Optimization
+
+**Key Findings:**
+1. "Echo Trap" - reward variance cliffs and gradient spikes in agent RL
+2. StarPO-S stabilization: trajectory filtering, critic incorporation
+3. Diverse initial states improve RL rollout shaping
+4. Fine-grained, reasoning-aware rewards are essential
+
+**Paper:** [RAGEN: Understanding Self-Evolution in LLM Agents](papers/ragen-multi-turn-rl.pdf)
+**Code:** https://github.com/RAGEN-AI/RAGEN
+
+### WebDancer: Autonomous Web Agent (2025)
+
+**Four-Stage Training:**
+1. Browsing data construction (CrawlQA + E2HQA)
+2. Trajectory sampling
+3. Supervised fine-tuning for cold start
+4. Reinforcement learning (DAPO) for generalization
+
+**Data Methods:**
+- **CrawlQA:** Systematically crawls arXiv, GitHub, Wikipedia
+- **E2HQA:** Evolves simple questions into multi-step problems
+
+**Paper:** [WebDancer: Towards Autonomous Information Seeking Agency](papers/webdancer.pdf)
+**Code:** https://github.com/Alibaba-NLP/WebAgent
+
 ### Self-Debugging with Self-Generated Tests
 
 **Pipeline:**
@@ -765,7 +952,7 @@ Problem → Initial Code + Tests → Execute → Feedback → Revised Code
 
 ---
 
-## 14. InfiAgent & Data Analysis Agents
+## 15. InfiAgent & Data Analysis Agents
 
 ### InfiAgent-DABench (ICML 2024)
 
@@ -788,16 +975,122 @@ First benchmark for LLM agents on data analysis:
 
 ---
 
-## All Papers (Downloaded)
+## 16. Advanced Topics
+
+### PING: Comment-Level Code Grounding (2025)
+
+**Key Innovation:** Fine-grained code generation with inline comments as grounding
+
+- Generates code aligned to natural language comments
+- Comment-level supervision for better controllability
+- Improves debugging and modification of generated code
+- Bridges high-level intent to low-level implementation
+
+**Paper:** [PING: Comment-Level Code Grounding](papers/ping-comment-grounding.pdf)
+
+### Diffusion LLMs for Code (2025)
+
+**Key Approach:** Applying diffusion models to code generation
+
+- Non-autoregressive generation enables parallel decoding
+- Better handling of structural constraints in code
+- Potential for bidirectional context during generation
+- Addresses left-to-right bias of autoregressive models
+
+**Paper:** [Diffusion Language Models for Code Generation](papers/diffusion-llm-code.pdf)
+
+### Seed-Coder (2025)
+
+**Key Innovation:** Reasoning-aware pretraining for code
+
+- Integrates reasoning traces during pretraining
+- Multi-stage curriculum from simple to complex code
+- Enhanced understanding of algorithmic patterns
+- Foundation for reasoning-capable code models
+
+**Paper:** [Seed-Coder: Reasoning-Aware Code Pretraining](papers/seed-coder.pdf)
+
+### Agentic RAG: The Future of Retrieval
+
+**Key Insight:** Embedding autonomous agents into RAG pipeline
+
+**Capabilities:**
+- Multi-step reasoning over retrieved content
+- Dynamic retrieval decisions during generation
+- Self-correction based on retrieval quality
+- Tool use integrated with retrieval
+
+**Key Papers:**
+- [Agentic RAG Survey](https://arxiv.org/abs/2501.09136)
+- [Search-R1: Training Reasoning LLMs to Search](papers/search-r1.pdf)
+
+---
+
+## 17. Learning Resources
+
+### University Courses
+
+**Stanford CS336: Language Modeling from Scratch (2024)**
+- Covers pretraining, tokenization, scaling laws
+- Hands-on implementation focus
+- Includes synthetic data and efficiency techniques
+- https://stanford-cs336.github.io/spring2024/
+
+**Stanford CME295: Code LLMs**
+- Focused on code generation and understanding
+- Post-training techniques for code
+- Agent architectures for coding tasks
+
+### Chinese Resources
+
+**LLM Course (Chinese):**
+- Comprehensive LLM training pipeline
+- Covers pretraining, SFT, RLHF
+- Practical implementation guides
+- https://github.com/datawhalechina/llm-cookbook
+
+**DeepSeek Technical Reports:**
+- Detailed training methodologies
+- MoE architecture insights
+- GRPO implementation details
+
+### Recommended Reading Paths
+
+**For Post-Training Focus:**
+```
+DPO → WizardCoder → RLEF → OpenCodeInstruct → ThinkPRM
+```
+
+**For Agent Development:**
+```
+ReAct → CodeAct → OpenHands → SWE-agent → RAGEN
+```
+
+**For Multi-Turn Training:**
+```
+Reflexion → μCode → MURPHY → Multi-Turn SWE Training
+```
+
+**For Tool Use:**
+```
+Toolformer → TAU-bench → ToolRL → ToRL
+```
+
+---
+
+## All Papers (60 Downloaded)
 
 ### Pretraining & Models
 | Paper | File |
 |-------|------|
 | DeepSeek-Coder-V2 | [deepseek-coder-v2.pdf](papers/deepseek-coder-v2.pdf) |
+| DeepSeek-R1 | [deepseek-r1.pdf](papers/deepseek-r1.pdf) |
 | Qwen2.5-Coder Technical Report | [qwen2.5-coder.pdf](papers/qwen2.5-coder.pdf) |
 | Qwen3 Technical Report | [qwen3-technical-report.pdf](papers/qwen3-technical-report.pdf) |
+| Seed-Coder | [seed-coder.pdf](papers/seed-coder.pdf) |
 | Synthetic Continued Pretraining | [synthetic-continued-pretraining.pdf](papers/synthetic-continued-pretraining.pdf) |
 | LintSeq | [lintseq.pdf](papers/lintseq.pdf) |
+| Diffusion LLMs for Code | [diffusion-llm-code.pdf](papers/diffusion-llm-code.pdf) |
 
 ### SFT & Training
 | Paper | File |
@@ -873,8 +1166,21 @@ First benchmark for LLM agents on data analysis:
 |-------|------|
 | μCode Multi-Turn | [mucode-multi-turn.pdf](papers/mucode-multi-turn.pdf) |
 | Multi-Turn SWE Agent Training | [multi-turn-swe-agent-training.pdf](papers/multi-turn-swe-agent-training.pdf) |
+| MURPHY: Multi-Turn GRPO | [murphy-multi-turn-grpo.pdf](papers/murphy-multi-turn-grpo.pdf) |
+| RAGEN: Multi-Turn RL Agents | [ragen-multi-turn-rl.pdf](papers/ragen-multi-turn-rl.pdf) |
 | Self-Debugging with Tests | [self-debugging-tests.pdf](papers/self-debugging-tests.pdf) |
 | Teaching Self-Debug | [teach-self-debug.pdf](papers/teach-self-debug.pdf) |
+
+### Agent Foundations
+| Paper | File |
+|-------|------|
+| PaLM-E: Embodied Multimodal | [palm-e-embodied.pdf](papers/palm-e-embodied.pdf) |
+| Toolformer | [toolformer.pdf](papers/toolformer.pdf) |
+| Voyager: Minecraft Agent | [voyager.pdf](papers/voyager.pdf) |
+| ToolRL: Reward for Tool Learning | [toolrl.pdf](papers/toolrl.pdf) |
+| ToRL: Tool-Integrated RL | [torl-tool-rl.pdf](papers/torl-tool-rl.pdf) |
+| WebDancer: Web Agent | [webdancer.pdf](papers/webdancer.pdf) |
+| PING: Comment-Level Grounding | [ping-comment-grounding.pdf](papers/ping-comment-grounding.pdf) |
 
 ### Multilingual & Data Analysis
 | Paper | File |
