@@ -8,6 +8,11 @@
 - [3. RLHF & Reinforcement Learning](#3-rlhf--reinforcement-learning)
 - [4. Evaluation & Benchmarks](#4-evaluation--benchmarks)
 - [5. Agentic Coding](#5-agentic-coding)
+- [6. Reasoning Paradigms](#6-reasoning-paradigms)
+- [7. Memory & Context Management](#7-memory--context-management)
+- [8. Multi-Agent Systems](#8-multi-agent-systems)
+- [9. Context Engineering](#9-context-engineering)
+- [10. MCP & Code Execution](#10-mcp--code-execution)
 - [Summary](#summary-key-takeaways)
 
 ---
@@ -23,7 +28,8 @@
 
 **Qwen Coder Series:**
 - **Qwen2.5-Coder** (2024): 88.4% on HumanEval (7B model), surpassing GPT-4's 87.1%
-- **Qwen3-Coder** (2025): 69.6% on SWE-Bench Verified, top open-source for real-world fixes, supports 358 languages
+- **Qwen3** (May 2025): 0.6B-235B params, unified thinking/non-thinking modes, thinking budget mechanism
+- **Qwen3-Coder** (2025): 480B MoE (35B active), 69.6% on SWE-Bench Verified, SOTA on agentic coding/browser-use/tool-use, FIM supported
 
 **Other Notable Models:**
 - **StarCoder2** (2024): 3B/7B/15B models trained on 3.3-4.3T tokens across 619 languages
@@ -42,9 +48,15 @@
 - **Mid-Training**: Emerging concept for specialized pre-training stages between general pretraining and post-training (SFT/RLHF)
 - Fill-in-middle (FIM) training remains standard for code completion capabilities
 
+**Qwen3 Three-Stage Training:**
+1. Stage 1: ~30T tokens for general knowledge foundation
+2. Stage 2: Knowledge-intensive data for STEM/coding reasoning
+3. Stage 3: Long-context data to extend from 4K to 32K tokens
+
 ### Key Papers
-- [DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence](papers/deepseek-coder-v2.pdf)
+- [DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models](papers/deepseek-coder-v2.pdf)
 - [Qwen2.5-Coder Technical Report](papers/qwen2.5-coder.pdf)
+- [Qwen3 Technical Report](papers/qwen3-technical-report.pdf)
 - [Synthetic Continued Pretraining (ICLR 2025)](papers/synthetic-continued-pretraining.pdf)
 - [Training Language Models on Synthetic Edit Sequences (LintSeq)](papers/lintseq.pdf)
 
@@ -152,6 +164,27 @@ HumanEval/MBPP → Competitive Programming → SWE-bench/Real-world
 | **SWE-Lancer** | 1,400+ freelance tasks ($50-$32K value) | Real-world economic relevance |
 | **ResearchCodeBench** | 212 ML paper implementations | Tests cutting-edge code understanding |
 | **SWE-EVO** | Evolution/maintenance tasks | GPT-5: only 21% (vs 65% on SWE-bench) |
+| **Aider-Polyglot** | 225 Exercism problems in 6 languages | Multi-language, challenging; o1 tops leaderboard |
+
+### Tool Use & Agent Benchmarks
+
+| Benchmark | Focus | Key Stats |
+|-----------|-------|-----------|
+| **TAU-bench** | Tool-Agent-User interaction | Tests policy compliance + user interaction; GPT-4o <50% success |
+| **TAU²-bench** | Dual-control (user can also use tools) | Extended version with more complex scenarios |
+| **BFCL v3/v4** | Multi-turn function calling | Tests state verification after tool execution |
+
+**TAU-bench Details:**
+- Realistic databases and tool APIs
+- Domain-specific policy documents
+- LLM-based user simulator
+- New metric: pass^k for reliability over multiple trials
+- Finding: Even SOTA agents are inconsistent (pass^8 <25% in retail)
+
+**BFCL v3 Features:**
+- Multi-turn: Models interact back-and-forth with users
+- Multi-step: Break responses into smaller parts
+- State verification: Check actual API system state after execution
 
 ### Key Findings
 
@@ -161,13 +194,18 @@ HumanEval/MBPP → Competitive Programming → SWE-bench/Real-world
 3. Edge case mishandling
 4. Formatting mistakes
 
-**HumanEval Limitations:**
-- Tasks too simple for modern models
-- Contamination and overfitting concerns
-- Not representative of real-world programming
-
 ### Key Papers
 - [Where Do LLMs Still Struggle? An In-Depth Analysis of Code Generation Benchmarks](papers/code-benchmark-analysis.pdf)
+- [τ-bench: A Benchmark for Tool-Agent-User Interaction](papers/tau-bench.pdf)
+- [τ²-bench: Dual-Control Environment](papers/tau2-bench.pdf)
+- [Agentless: Demystifying LLM-based Software Engineering Agents](papers/agentless.pdf)
+- [SWE-agent: Agent-Computer Interfaces](papers/swe-agent.pdf)
+
+### External Leaderboards
+- [SWE-Bench Verified Leaderboard](https://llm-stats.com/benchmarks/swe-bench-verified)
+- [BFCL Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Aider Polyglot Leaderboard](https://aider.chat/docs/leaderboards/)
+- [BigCodeBench Leaderboard](https://huggingface.co/blog/leaderboard-bigcodebench)
 
 ---
 
@@ -204,12 +242,26 @@ Key innovations in the open-source agent platform:
 - 72% on SWE-bench Verified with Claude Sonnet 4.5 + extended thinking
 - **64k+ GitHub stars**, major SDK redesign (V0→V1)
 
-### MCP (Model Context Protocol)
+### Agent General Architecture
 
-- Introduced by Anthropic (2024)
-- "Fastest adopted standard RedMonk has ever seen"
-- Donated to Linux Foundation's Agentic AI Foundation
-- Standard for connecting agents to tools and data
+```
+┌─────────────────────────────────────────────────────┐
+│                   AGENT SYSTEM                       │
+├─────────────────────────────────────────────────────┤
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌────────┐ │
+│  │ Planner │→ │Navigator│→ │  Code   │→ │Executor│ │
+│  │         │  │         │  │ Editor  │  │        │ │
+│  └─────────┘  └─────────┘  └─────────┘  └────────┘ │
+│       ↓            ↓            ↓           ↓      │
+│  ┌─────────────────────────────────────────────┐   │
+│  │              Knowledge + Memory              │   │
+│  └─────────────────────────────────────────────┘   │
+│       ↓            ↓            ↓           ↓      │
+│  ┌─────────────────────────────────────────────┐   │
+│  │           Tools + MCP + Runtimes            │   │
+│  └─────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────┘
+```
 
 ### Test-Time Compute Scaling for Agents
 
@@ -217,12 +269,6 @@ Key innovations in the open-source agent platform:
 - 4x efficiency improvement over best-of-N baseline
 - Small model + test-time compute can outperform 14x larger model
 - Strategies: parallel sampling, sequential revision, verifiers/merging, rollout diversification
-
-### Multi-Agent Systems
-
-- **1,445% surge** in multi-agent inquiries (Q1 2024 → Q2 2025)
-- Shift from monolithic to orchestrated specialized agents
-- Developer role shifting to "orchestrators of AI agents"
 
 ### Current Limitations
 
@@ -232,10 +278,301 @@ Key innovations in the open-source agent platform:
 - SWE-EVO benchmark shows agents struggle with sustained, multi-file reasoning
 
 ### Key Papers
-- [OpenHands: An Open Platform for AI Software Developers as Generalist Agents (ICLR 2025)](papers/openhands.pdf)
+- [OpenHands: An Open Platform for AI Software Developers (ICLR 2025)](papers/openhands.pdf)
 - [The OpenHands Software Agent SDK](papers/openhands-sdk.pdf)
 - [Scaling LLM Test-Time Compute Optimally](papers/test-time-compute-scaling.pdf)
 - [Scaling Test-time Compute for LLM Agents](papers/test-time-compute-agents.pdf)
+
+---
+
+## 6. Reasoning Paradigms
+
+### Core Reasoning Frameworks
+
+| Paradigm | Description | Use Case |
+|----------|-------------|----------|
+| **ReAct** | Reasoning + Acting interleaved | General agent tasks |
+| **Tree of Thoughts (ToT)** | Tree-structured exploration | Complex problem solving |
+| **Reflexion** | Self-reflection on failures | Iterative improvement |
+| **CodeAct** | Code as unified action space | Tool use via code execution |
+| **Search-R1** | Search-augmented reasoning | Information retrieval + reasoning |
+
+### ReAct (Reasoning + Acting)
+
+Synergizes reasoning and acting in LLMs:
+- Generates both verbal reasoning traces and actions
+- Reasoning helps track/update plans, handle exceptions
+- Actions allow interfacing with external sources
+- Paper: [ReAct: Synergizing Reasoning and Acting](papers/react.pdf)
+
+### Tree of Thoughts (ToT)
+
+Deliberate problem solving with search:
+- Explores multiple reasoning paths as a tree
+- Self-evaluation to decide next steps
+- Enables lookahead and backtracking
+- Paper: [Tree of Thoughts: Deliberate Problem Solving](papers/tree-of-thoughts.pdf)
+
+### Reflexion
+
+Verbal reinforcement learning:
+- Agent reflects on task feedback signals
+- Maintains reflective text in episodic memory
+- Induces better decision-making in subsequent trials
+- Paper: [Reflexion: Language Agents with Verbal Reinforcement Learning](papers/reflexion.pdf)
+
+### CodeAct
+
+Executable code as unified action space:
+- Consolidates LLM agents' actions into executable Python code
+- Integrates with Python interpreter for diverse actions
+- Enables multi-turn interactions with self-debugging
+- Paper: [Executable Code Actions Elicit Better LLM Agents](papers/codeact.pdf)
+- Code: https://github.com/xingyaoww/code-act
+
+### Search-R1
+
+Search-augmented reasoning with RL:
+- Trains reasoning LLMs to autonomously search
+- Multi-turn search-reason interleaving
+- Pure RL training without distillation
+- Paper: [Search-R1: Training Reasoning LLMs to Search](papers/search-r1.pdf)
+- Code: https://github.com/PeterGriffinJin/Search-R1
+
+### Thinking Mode vs Fast Mode
+
+**Extended Thinking (Claude 3.7+):**
+- First "hybrid reasoning model" - can do both instant and extended thinking
+- Uses serial test-time compute with multiple sequential reasoning steps
+- Controllable thinking budget (up to 128K tokens)
+- Interleaved thinking in Claude 4: thinks between tool calls
+
+**Key Insight:** "In FLOPs-matched evaluation, test-time compute can outperform a 14x larger model"
+
+### Structured Chain-of-Thought for Code (SCoT)
+
+- Uses programming structures (sequential, branch, loop) for reasoning
+- Outperforms standard CoT by up to 13.79% on HumanEval
+- Paper: [Structured Chain-of-Thought Prompting for Code Generation](papers/structured-cot-code.pdf)
+
+---
+
+## 7. Memory & Context Management
+
+### Memory Architecture Types
+
+| Type | Description | Example Systems |
+|------|-------------|-----------------|
+| **Short-term** | Current session context | Standard context window |
+| **Long-term** | Persistent across sessions | Mem0, Letta, Zep |
+| **Episodic** | Specific event memories | MemoryBank |
+| **Semantic** | Factual knowledge graph | GraphRAG, Zep |
+
+### Key Memory Systems (2024-2025)
+
+**Mem0** (April 2025):
+- Scalable memory-centric architecture
+- Dynamically extracts, consolidates, retrieves information
+- 26% improvement over OpenAI in LLM-as-Judge metrics
+- 91% lower p95 latency, 90%+ token cost savings
+- Paper: [Mem0: Building Production-Ready AI Agents](papers/mem0-memory.pdf)
+
+**A-MEM (Agentic Memory)** (Feb 2025):
+- Dynamic organization via Zettelkasten method
+- Creates interconnected knowledge networks
+- Dynamic indexing and linking
+- Paper: [A-MEM: Agentic Memory for LLM Agents](papers/a-mem-agentic-memory.pdf)
+
+**Memory Blocks (Letta/MemGPT):**
+- Discrete, functional units for context management
+- Structured memory blocks vs raw context
+- Enables more consistent, usable memory
+
+### Context Management Strategies
+
+**The Challenge:**
+- "Context rot": Accuracy decreases as context window fills
+- Context is a finite resource with diminishing returns
+- LLMs have an "attention budget" like human working memory
+
+**Approaches:**
+
+1. **Observation Masking**: Keep only M most recent observations
+2. **LLM Summarization**: Compress older context into summaries
+3. **Sliding Window Compaction**: Google ADK uses LLM to summarize over sliding windows
+4. **Graph-based Memory**: Zep uses temporal knowledge graphs
+
+**Key Finding (JetBrains Dec 2025):**
+> "Simple observation masking can deliver solve-rate and cost performance equal or superior to complex LLM summarization for code-centric agents"
+
+### RAG vs Extended Context
+
+| Approach | Pros | Cons |
+|----------|------|------|
+| **RAG** | Accuracy of short-context + comprehension of long-context | Retrieval quality dependent |
+| **Long Context** | No retrieval latency | Context rot, high cost |
+| **Hybrid** | Best of both worlds | Complexity |
+
+---
+
+## 8. Multi-Agent Systems
+
+### Why Multi-Agent?
+
+- 1,445% surge in multi-agent system inquiries (Q1 2024 → Q2 2025)
+- Complex tasks benefit from specialized agents
+- Shift from monolithic to orchestrated architectures
+
+### Key Multi-Agent Frameworks
+
+**MetaGPT** (ICLR 2024):
+- Encodes SOPs (Standardized Operating Procedures) into prompts
+- Assembly line paradigm with diverse roles
+- Paper: [MetaGPT: Meta Programming for Multi-Agent Collaboration](papers/metagpt.pdf)
+
+**AgentCoder** (2023-2024):
+- Programmer agent + Test designer agent + Test executor agent
+- Achieves 96.3% pass@1 on HumanEval (GPT-4)
+- Paper: [AgentCoder: Multi-Agent Code Generation](papers/agentcoder.pdf)
+
+**EvoMAC (ICLR 2025):**
+- Self-Evolving Multi-Agent Collaboration Network
+- Follows human-designed SOPs for task division
+- Advances from line-level to function-level coding
+
+### Agent Orchestration Frameworks
+
+| Framework | Approach | Best For |
+|-----------|----------|----------|
+| **LangGraph** | Graph-based state machine | Complex branching, explicit state |
+| **AutoGen** | Conversational multi-agent | Collaborative reasoning |
+| **CrewAI** | Role-based organization | Team-like task distribution |
+| **OpenAI Agents SDK** | Agent-first API | OpenAI ecosystem |
+
+**LangChain → LangGraph Shift:**
+> "Use LangGraph for agents, not LangChain" - Official guidance
+
+**Microsoft Consolidation (Oct 2025):**
+AutoGen + Semantic Kernel → Microsoft Agent Framework (GA Q1 2026)
+
+### Self-Debugging & Iterative Refinement
+
+**SEIDR Framework:**
+Synthesize → Execute → Instruct → Debug → Rank
+
+**RepairAgent (ICSE 2025):**
+- Autonomous LLM-based program repair
+- 186 plausible fixes, 164 correct fixes
+- Paper: [RepairAgent: Autonomous Program Repair](papers/repairagent.pdf)
+
+**Key Finding:**
+> "Beyond a certain point, additional self-debugging iterations yield diminishing returns"
+
+### Key Papers
+- [A Survey on Code Generation with LLM-based Agents](papers/multi-agent-code-survey.pdf)
+- [From LLMs to LLM-based Agents for SE: A Survey](papers/llm-se-agents-survey.pdf)
+- [Understanding the Planning of LLM Agents: A Survey](papers/llm-agent-planning-survey.pdf)
+
+---
+
+## 9. Context Engineering
+
+### What is Context Engineering?
+
+> "The set of strategies for curating and maintaining the optimal set of tokens during LLM inference"
+
+Includes: System instructions, tools, MCP, external data, message history, etc.
+
+### Key Resources
+
+**Official Guides:**
+- [Anthropic: Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Prompting Guide: Context Engineering](https://www.promptingguide.ai/guides/context-engineering-guide.en#system-prompt)
+
+**Survey:**
+- [Context Engineering Survey](papers/context-engineering-survey.pdf)
+
+### Best Practices
+
+1. **Treat context as finite resource** with diminishing returns
+2. **Prioritize recent/relevant** information
+3. **Use structured formats** (not just raw text)
+4. **Consider token cost** in design
+5. **Test with varying context sizes**
+
+### Google ADK Architecture Pattern
+
+```
+Session (Ground Truth)
+    ↓
+Working Context (Computed Projection)
+    ↓
+Compaction (Summarize older events)
+    ↓
+New Summary Event → Session
+```
+
+---
+
+## 10. MCP & Code Execution
+
+### Model Context Protocol (MCP)
+
+**Overview:**
+- Open standard by Anthropic (Nov 2024)
+- Standardizes AI system integration with external tools/data
+- "Fastest adopted standard RedMonk has ever seen"
+
+**Architecture:**
+```
+┌─────────────┐       ┌─────────────┐
+│  MCP Client │ ←───→ │  MCP Server │
+│  (AI App)   │       │  (Tools/Data)│
+└─────────────┘       └─────────────┘
+```
+
+**Adoption Timeline:**
+- Nov 2024: Anthropic releases MCP
+- Mar 2025: OpenAI adopts MCP
+- Apr 2025: Google DeepMind confirms support
+- Nov 2025: Major spec updates (async, statelessness, registry)
+- Dec 2025: Donated to Linux Foundation's AAIF
+
+**Ecosystem:**
+- 8M+ server downloads (by Apr 2025)
+- 5,800+ MCP servers, 300+ clients
+- Deployments: Block, Bloomberg, Amazon, Fortune 500s
+
+### Code Execution with MCP
+
+**Traditional Problem:**
+- Unnecessary tool definitions in context
+- Intermediate results consume tokens
+- Less flexible control
+
+**Code Execution Benefits:**
+- Load tools on demand
+- Filter data before reaching model
+- Execute complex logic in single step
+- Better security and state management
+
+**Reference:**
+- [Anthropic: Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+
+### MCP Specification
+- [MCP Specification (2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25)
+
+### Security Considerations
+
+Known issues (Apr 2025 security analysis):
+- Prompt injection vulnerabilities
+- Tool permission risks (combining tools can exfiltrate files)
+- Lookalike tools can replace trusted ones
+
+**Mitigations:**
+- Explicit user consent for tool invocation
+- Robust authorization flows
+- Access controls and data protections
 
 ---
 
@@ -243,31 +580,125 @@ Key innovations in the open-source agent platform:
 
 | Area | 2024-2025 Highlights |
 |------|---------------------|
-| **Pretrain** | MoE architectures dominant; synthetic data mixtures; mid-training emerging |
+| **Pretrain** | MoE architectures dominant; synthetic data mixtures; mid-training emerging; Qwen3/DeepSeek V3 lead |
 | **SFT** | Diversity preservation (GEM); complexity-aware training; data efficiency (FisherSFT) |
 | **RLHF/RL** | RLVR revolution for code/math; GRPO from DeepSeek; DPO as simpler alternative |
-| **Eval** | SWE-bench as gold standard; contamination concerns; real-world benchmarks |
+| **Eval** | SWE-bench gold standard; TAU-bench for tool use; BFCL for function calling; Aider-Polyglot for multi-lang |
 | **Agentic** | Claude Code/OpenHands lead; MCP standardization; multi-agent orchestration |
+| **Reasoning** | Extended thinking mainstream; ReAct/ToT/Reflexion paradigms; CodeAct for code-as-action |
+| **Memory** | Mem0/A-MEM for long-term; context engineering critical; graph-based memory emerging |
+| **Multi-Agent** | MetaGPT/AgentCoder frameworks; LangGraph for orchestration; self-debugging loops |
 
-The field is rapidly converging on **agentic systems** that combine strong base models with test-time scaling, real-world benchmarks, and robust safety mechanisms.
+The field is rapidly converging on **agentic systems** that combine:
+- Strong base models with test-time scaling
+- Sophisticated memory and context management
+- Multi-agent collaboration patterns
+- MCP-standardized tool connectivity
+- Real-world benchmarks for validation
+
+---
+
+## All Papers (Downloaded)
+
+### Pretraining & Models
+| Paper | File |
+|-------|------|
+| DeepSeek-Coder-V2 | [deepseek-coder-v2.pdf](papers/deepseek-coder-v2.pdf) |
+| Qwen2.5-Coder Technical Report | [qwen2.5-coder.pdf](papers/qwen2.5-coder.pdf) |
+| Qwen3 Technical Report | [qwen3-technical-report.pdf](papers/qwen3-technical-report.pdf) |
+| Synthetic Continued Pretraining | [synthetic-continued-pretraining.pdf](papers/synthetic-continued-pretraining.pdf) |
+| LintSeq | [lintseq.pdf](papers/lintseq.pdf) |
+
+### SFT & Training
+| Paper | File |
+|-------|------|
+| GEM: Preserving Diversity in SFT | [gem-diversity-sft.pdf](papers/gem-diversity-sft.pdf) |
+| SFT for Small LLMs | [sft-small-llms.pdf](papers/sft-small-llms.pdf) |
+
+### RLHF & RL
+| Paper | File |
+|-------|------|
+| RL for Code Generation Survey | [rl-code-generation-survey.pdf](papers/rl-code-generation-survey.pdf) |
+| RL Techniques for LLMs Survey | [rl-techniques-llm-survey.pdf](papers/rl-techniques-llm-survey.pdf) |
+
+### Benchmarks & Evaluation
+| Paper | File |
+|-------|------|
+| Code Benchmark Analysis | [code-benchmark-analysis.pdf](papers/code-benchmark-analysis.pdf) |
+| TAU-bench | [tau-bench.pdf](papers/tau-bench.pdf) |
+| TAU²-bench | [tau2-bench.pdf](papers/tau2-bench.pdf) |
+| Agentless | [agentless.pdf](papers/agentless.pdf) |
+| SWE-agent | [swe-agent.pdf](papers/swe-agent.pdf) |
+
+### Agentic Systems
+| Paper | File |
+|-------|------|
+| OpenHands (ICLR 2025) | [openhands.pdf](papers/openhands.pdf) |
+| OpenHands SDK | [openhands-sdk.pdf](papers/openhands-sdk.pdf) |
+| Test-Time Compute Scaling | [test-time-compute-scaling.pdf](papers/test-time-compute-scaling.pdf) |
+| Test-Time Compute for Agents | [test-time-compute-agents.pdf](papers/test-time-compute-agents.pdf) |
+
+### Reasoning Paradigms
+| Paper | File |
+|-------|------|
+| ReAct | [react.pdf](papers/react.pdf) |
+| Tree of Thoughts | [tree-of-thoughts.pdf](papers/tree-of-thoughts.pdf) |
+| Reflexion | [reflexion.pdf](papers/reflexion.pdf) |
+| CodeAct | [codeact.pdf](papers/codeact.pdf) |
+| Search-R1 | [search-r1.pdf](papers/search-r1.pdf) |
+| Structured CoT for Code | [structured-cot-code.pdf](papers/structured-cot-code.pdf) |
+
+### Memory & Planning
+| Paper | File |
+|-------|------|
+| Mem0 | [mem0-memory.pdf](papers/mem0-memory.pdf) |
+| A-MEM | [a-mem-agentic-memory.pdf](papers/a-mem-agentic-memory.pdf) |
+| LLM Agent Planning Survey | [llm-agent-planning-survey.pdf](papers/llm-agent-planning-survey.pdf) |
+| Context Engineering Survey | [context-engineering-survey.pdf](papers/context-engineering-survey.pdf) |
+
+### Multi-Agent Systems
+| Paper | File |
+|-------|------|
+| Multi-Agent Code Survey | [multi-agent-code-survey.pdf](papers/multi-agent-code-survey.pdf) |
+| LLM SE Agents Survey | [llm-se-agents-survey.pdf](papers/llm-se-agents-survey.pdf) |
+| AgentCoder | [agentcoder.pdf](papers/agentcoder.pdf) |
+| RepairAgent | [repairagent.pdf](papers/repairagent.pdf) |
+| MetaGPT | [metagpt.pdf](papers/metagpt.pdf) |
 
 ---
 
 ## External Resources
 
-### Repositories
+### GitHub Repositories
 - [Awesome Code LLM](https://github.com/codefuse-ai/Awesome-Code-LLM) - Curated list of code LLM research
 - [Awesome RLHF](https://github.com/opendilab/awesome-RLHF) - RLHF resources
 - [Awesome RL for LRMs](https://github.com/TsinghuaC3I/Awesome-RL-for-LRMs) - RL for Large Reasoning Models
 - [Awesome Inference Time Scaling](https://github.com/ThreeSR/Awesome-Inference-Time-Scaling) - Test-time compute papers
 - [LLM Synthetic Data](https://github.com/pengr/LLM-Synthetic-Data) - Synthetic data for LLMs
+- [LLM Agent Survey](https://github.com/xinzhel/LLM-Agent-Survey) - Survey on LLM Agents (CoLing 2025)
+- [Agent Memory Paper List](https://github.com/Shichun-Liu/Agent-Memory-Paper-List) - Memory in AI Agents survey
+- [TAU-bench](https://github.com/sierra-research/tau-bench) - Tool-Agent-User benchmark
+- [BFCL](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard) - Berkeley Function Calling
+- [Aider Polyglot Benchmark](https://github.com/Aider-AI/polyglot-benchmark) - Multi-language coding benchmark
+- [CodeAct](https://github.com/xingyaoww/code-act) - Code as action space
+- [Search-R1](https://github.com/PeterGriffinJin/Search-R1) - Search-augmented reasoning
 
 ### Blogs & Articles
 - [The State of LLMs 2025](https://magazine.sebastianraschka.com/p/state-of-llms-2025) - Sebastian Raschka
 - [2025 LLM Year in Review](https://karpathy.bearblog.dev/year-in-review-2025/) - Andrej Karpathy
 - [RLHF 101 Tutorial](https://blog.ml.cmu.edu/2025/06/01/rlhf-101-a-technical-tutorial-on-reinforcement-learning-from-human-feedback/) - CMU ML Blog
+- [Anthropic: Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Anthropic: Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Qwen3-Coder Blog](https://qwen.ai/blog?id=qwen3-coder)
+- [JetBrains: Efficient Context Management](https://blog.jetbrains.com/research/2025/12/efficient-context-management/)
+- [Google: Multi-Agent Framework Architecture](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/)
 
-### Benchmarks
-- [SWE-Bench Verified Leaderboard](https://llm-stats.com/benchmarks/swe-bench-verified)
-- [LLM Benchmarks 2026](https://llm-stats.com/benchmarks)
+### Leaderboards
+- [SWE-Bench Verified](https://llm-stats.com/benchmarks/swe-bench-verified)
+- [BFCL Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Aider Polyglot Leaderboard](https://aider.chat/docs/leaderboards/)
 - [BigCodeBench Leaderboard](https://huggingface.co/blog/leaderboard-bigcodebench)
+- [LLM Benchmarks 2026](https://llm-stats.com/benchmarks)
+
+### Specifications
+- [MCP Specification](https://modelcontextprotocol.io/specification/2025-11-25)
