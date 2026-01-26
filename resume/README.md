@@ -68,4 +68,12 @@
 
 ## Publications
 
-Five peer-reviewed papers on code LLM evaluation, agents, and music/information retrieval (2015-2024)
+- **Cheng, Y.**, J. Chen, J. Chen, L. Chen, L. Chen, W. Chen, Z. Chen, S. Geng, A. Li, et al. "FullStack Bench: Evaluating LLMs as Full Stack Coders." *arXiv preprint arXiv:2412.00535*, 2024.
+
+- Hu, X., Zhao, Z., Wei, S., Chai, Z., Ma, Q., Wang, G., Wang, X., Su, J., Xu, J., Zhu, M., **Cheng, Y.**, et al. "InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks." *arXiv preprint arXiv:2401.05507*, 2024.
+
+- Xu, X., **Cheng, Y.**, Chen, X., Yang, D. "Efficient Two-Layer Model Towards Cover Song Identification." *International Conference on Multimedia Modeling (MMM)*, pp. 118–128, 2018.
+
+- **Cheng, Y.**, Chen, X., Yang, D., Xu, X. "Effective Music Feature NCP: Enhancing Cover Song Recognition with Music Transcription." *Proceedings of the 40th International ACM SIGIR Conference on Research and Development in Information Retrieval*, 2017.
+
+- Cai, K., Yang, W., **Cheng, Y.**, Yang, D., Chen, X. "PKU-AIPL's Solution for MediaEval 2015 Emotion in Music Task." *MediaEval Workshop*, 2015.
