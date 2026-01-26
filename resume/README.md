@@ -47,8 +47,11 @@
 
 ## Awards
 
-- ACM-ICPC Bronze Medal (Asia Regional)
-- National Scholarship (awarded twice)
+**ACM-ICPC** | Bronze Medal in Asia Regional Programming Contest
+- Awarded less than 10% participants Bronze medal among 50,000 worldwide participants
+
+**National Scholarship** | Awarded twice consecutively
+- Awarded top 1% university students for excellent performance
 
 ---
 
