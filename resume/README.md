@@ -41,8 +41,10 @@
 ## Education
 
 **Peking University** | Master in Computer Science | Sep. 2014 – Jul. 2017
+- GPA: 3.5/4.0
 
 **Xidian University** | Bachelor in Software Engineering | Aug. 2010 – Jun. 2014
+- Rank: 3/425 | Award: Most Outstanding Student
 
 ---
 
