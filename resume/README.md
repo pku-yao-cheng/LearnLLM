@@ -9,32 +9,29 @@
 ### Pinterest | Machine Learning Engineer
 **Seattle, WA | Aug. 2024 – Present**
 
-- Designed and trained generative models on multi-month user sequences using SFT + DPO
-- Produced semantic user embeddings and semantic-ID ad representations for improved retrieval
+**Generative Retrieval** – Designed and trained generative models on multi-month user action sequences, using SFT + DPO to produce semantic user embeddings and semantic-ID ad representations. Improved semantic retrieval and supplied richer representations to downstream retrieval and L1 ranking stacks.
 
 ### TikTok | Senior Machine Learning Engineer
 **Seattle, WA | Jun. 2021 – Aug. 2024**
 
-**Code LLM Post-Training & Evaluation:**
-- Contributed to post-training pipelines including SFT on curated code corpus and synthetic data
-- Applied preference-alignment via DPO/RLHF-style signals
-- Improved performance on HumanEval, MBPP, and multilingual benchmarks
+**TikTok Large Language Model (LLM)**
 
-**Code Agent Development:**
-- Built multi-step agents with planning, tool-use, and multi-pass reasoning
-- Improved task success via SFT and DPO-style execution feedback
-- Contributed to InfiAgent-DABench workflow components
+**Code LLM Post-Training & Eval** – Contributed to post-training pipelines for code LLMs, including SFT on curated code corpus + synthetic instruct data, followed by preference-alignment via DPO/RLHF-style signals. Improved functional correctness and pass@k on HumanEval, MBPP, and internal multilingual code-generation benchmarks.
 
-**TikTok Shopping Ads:**
-- Led product-delivery ranking stack launch (A/B testing, targeting, retrieval, ranking)
-- Drove advertiser adoption and sustained engagement improvements
-- Implemented full ML lifecycle from data collection through model serving
+**Code Agent (Planning + Tool-Use)** – Built multi-step code agents with planning, tool-use, multi-pass reasoning, verification and retry, and improved task-level success via SFT + DPO-style execution-feedback post-training; contributed workflow + alignment components to InfiAgent-DABench.
+
+**TikTok Shopping Ads**
+
+**Product Delivery System Launch** – Led the launch of TikTok Shopping's product-delivery ranking stack (A/B testing, user targeting, retrieval, coarse ranking), driving broad advertiser adoption and sustained improvements in ads engagement and product-match quality across multiple product cycles.
+
+**Retrieval & User Model** – Built relevance precision layer with the whole machine learning development lifecycle from data collection, model training & inference to model deployment & model serving, and brought multiple relevance techniques into Enterprise Search Product, including text-matching features (BM25), Bert-based ranking model.
 
 ### Baidu | Machine Learning Engineer
 **Beijing, China | Jul. 2017 – Nov. 2018**
 
-- Launched Semantic Sequential Retrieval Algorithm achieving 0.15% DAU lift
-- Open-source contributor to PaddlePaddle deep learning framework
+**Semantic Retrieval** – Launched Semantic Sequential Retrieval Algorithm to Baidu Newsfeed by fusing user profile, user sequential history and news profile together, which brought 0.15% daily active users lift after full traffic.
+
+**OpenSource Developer** – OpenSource DeepLearning Framework PaddlePaddle Developer, and contributed text-classification demo (CNN, LSTM, GRU) for PaddlePaddle Beginners.
 
 ---
 
