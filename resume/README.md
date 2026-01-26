@@ -57,9 +57,11 @@
 
 ## Technical Skills
 
-- **Languages:** Python, C++, Shell, SQL
-- **Frameworks:** PyTorch, TensorFlow, PaddlePaddle
-- **Infrastructure:** Spark, Hadoop, Redis, MongoDB, HDFS, Hive
+- **Industrial Area:** Search Relevance, Ads Ranking, Large Language Model (LLM), Code Generation
+- **Coding Language:** Python, C++, Shell, SQL
+- **Data Processing & Integration:** Spark, Hadoop
+- **Data Storage:** Redis, MongoDB, HDFS, Hive
+- **Deep Learning/Machine Learning Library:** PyTorch, TensorFlow, PaddlePaddle, Scikit-Learn
 
 ---
 
