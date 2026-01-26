@@ -1,66 +1,81 @@
 # Google Interview Questions
 
-> Last updated: 2026-01-25
-> Total questions: 4
+> Last updated: 2026-01-26
+> Total questions: 6
 
 ---
 
-### Google Software Eng Early Career R1 Tech
+### Early Career R1 - Cheapest Common Ancestor
 
 - **Date**: 2026-01-26
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162604-1-1.html)
-- **Category**: Coding
-- **Position**: Software Engineer (Early Career)
 - **Round**: R1 Tech
+- **Category**: Coding
 
-**Content Summary**:
-> - Behavioral: Challenging project discussion
-> - Coding: Find cheapest common ancestor in tree with node prices
-> - Follow-ups: TC analysis, dry run, test cases, optimal solution
+**Questions**: Tree problem - find cheapest common ancestor given two nodes. Follow-up on optimization (BiMap, Union-Find).
 
 ---
 
-### Google 挂经
+### R2 挂经 - Graph BFS
 
 - **Date**: 2026-01-24
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162426-1-1.html)
+- **Round**: R2 (2 rounds)
 - **Category**: Coding
-- **Position**: New Grad
-- **Round**: R2
 
-**Content Summary**:
-> - Round 1: Graph + BFS, follow-up on optimization (union-find, bimap)
-> - Round 2: Quick coding, 3D extension question, BFS vs DFS discussion
-> - Result: Rejected, can reapply after December
+**Questions**: R1 - Graph + BFS. R2 - Coding with 3D extension follow-up. Rejected 1 week later.
 
 ---
 
-### Google Early Career VO
+### Early Career VO - Pi Index + Meeting Room II
 
 - **Date**: 2026-01-23
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162322-1-1.html)
-- **Category**: Coding
-- **Position**: Early Career
 - **Round**: Virtual Onsite
+- **Category**: Coding
 
-**Content Summary**:
-> - Meeting Room II variant
-> - Pi digit matching: find indexes where i = pi[i]
+**Questions**: Meeting Room II (LC 253) + Pi digit index matching problem.
 
 ---
 
-### Google NG BQ轮面试
+### NG BQ Round - 4 Topics
 
 - **Date**: 2026-01-22
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162232-1-1.html)
-- **Category**: Behaviors
-- **Position**: New Grad
-- **Round**: Behavioral
+- **Round**: BQ
+- **Category**: Behavioral
 
-**Content Summary**:
-> - Onboarding experience (helping and being helped)
-> - Handling teammate not meeting expectations
-> - Dealing with unexpected situations
-> - Ownership example (going above and beyond)
+**Questions**: Onboarding, teammate expectations, unexpected situations, ownership.
 
 ---
+
+### Early Career R1 - LC 2386 K-Sum
+
+- **Date**: 2026-01-21
+- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162019-1-1.html)
+- **Round**: R1 Coding + BQ
+- **Category**: Coding + Behavioral
+
+**Questions**: LC 2386 variant (Hard) - K subsets with max sum. BQ: collaboration, ambiguity, learning.
+
+---
+
+## Google Interview Patterns
+
+**Coding**:
+- Heavy on graph algorithms (BFS/DFS)
+- Tree problems common
+- Follow-ups on optimization expected
+- Contest-level problems possible (LC 2386)
+
+**BQ**:
+- STAR format essential
+- Interviewer may not review resume
+- Follow-up questions on details
+- ~15 min allocated
+
+**Process**:
+- R1: Coding + BQ
+- R2: More coding, possibly harder
+- Results typically within 1 week
+- Rejection calls may come without scheduling

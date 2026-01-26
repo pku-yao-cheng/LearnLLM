@@ -1,48 +1,60 @@
 # OpenAI Interview Questions
 
-> Last updated: 2026-01-25
+> Last updated: 2026-01-26
 > Total questions: 3
 
 ---
 
-### OpenAI店面SD还有提示词吗
+### Phone Screen SD - General Prompt
 
 - **Date**: 2026-01-26
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162611-1-1.html)
-- **Category**: ML Design
 - **Round**: Phone Screen (System Design)
+- **Category**: ML Design
 
-**Content Summary**:
-> Interview prompt focuses on:
-> - Scalability, availability, latency optimizations
-> - Networking, security, performance best practices
-> - Web/cloud architecture, distributed systems
-> - Tradeoff analysis: consistency, scalability, fault tolerance
+**Prompt**: Generic SD prompt about scalability, availability, latency, networking, security, distributed systems, tradeoffs.
+
+**Note**: OpenAI no longer gives specific prompts - interviewers have multiple backup questions.
 
 ---
 
-### openai电面
+### Phone Screen - Payment + KV Store
 
 - **Date**: 2026-01-22
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162221-1-1.html)
-- **Category**: ML Design
 - **Round**: Phone Screen
+- **Category**: ML Design
 
-**Content Summary**:
-> - Payment system design
-> - KV store design
+**Questions**: Payment system design, KV store design. Limited details.
 
 ---
 
-### openai VO面经
+### VO - Linear Algebra & Backpropagation
 
 - **Date**: 2026-01-22
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162144-1-1.html)
-- **Category**: ML Concepts
 - **Round**: Virtual Onsite
+- **Category**: ML Concepts
 
-**Content Summary**:
-> - Coding: Generic type implementation
-> - Special round: Linear Algebra and Back-Propagation
+**Rounds**:
+- Coding: "generic type" prompt
+- Special round: Linear Algebra and Back-Propagation
 
 ---
+
+## OpenAI Interview Patterns
+
+**System Design**:
+- Generic prompts now (no specific system mentioned)
+- Interviewers have multiple backup questions
+- Can't predict exact question from prompt
+- Focus: scalability, availability, distributed systems
+
+**ML Theory Round**:
+- Dedicated Linear Algebra & Backpropagation round
+- Not all positions have this "special interview"
+
+**Tips**:
+- Prompts are intentionally vague now
+- Hard to prep for specific questions
+- Focus on fundamentals

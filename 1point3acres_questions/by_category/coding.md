@@ -1,670 +1,506 @@
 # Coding Interview Questions
 
-> Last updated: 2026-01-25
-> Total questions: 40
+> Last updated: 2026-01-26
+> Total questions: 14
 > Sources: 1point3acres
 
 ---
 
-### Google Software Eng Early Career R1 Tech - Google
+### Google Early Career R1 - Cheapest Common Ancestor - Google
 
 - **Date**: 2026-01-26
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162604-1-1.html)
-- **Position**: Software Engineer (Early Career)
+- **Position**: Early Career SWE
 - **Round**: R1 Tech
 
-**Content Summary**:
-> - Behavioral: Tell me about a challenging project (follow-up on problems encountered)
-> - Coding: Find cheapest common ancestor for two nodes in a tree where each node has a price
-> - Asked for brute force first, then optimal solution
-> - Follow-ups: TreeNode class setup, time complexity, dry run, test cases, edge cases
+#### Questions Asked
+
+**Coding Problem**:
+- **Cheapest Common Ancestor in Tree**
+  - Given a tree where each node has a price and knows its parent/children
+  - Given two different nodes, find the common ancestor with the cheapest price
+  - Discussed: brute force approach, TreeNode class setup
+  - Follow-up: Can you optimize? (Answer: BiMap based on index, or Union-Find)
+  - Asked for: TC analysis, dry run with example, test cases/edge cases
+
+**Behavioral**:
+- "Tell me about a challenging and interesting project you did recently"
+- Follow-up: "What problems did you encounter?"
+
+#### Tips & Insights
+
+> - Time ran out before implementing optimal solution
+> - Interviewer asked for multiple approaches (brute force → optimal)
+> - Strong emphasis on test cases and edge cases
 
 **Key Topics**:
 - Tree traversal
-- Lowest Common Ancestor (LCA) variant
-- Time complexity analysis
+- LCA (Lowest Common Ancestor)
+- Union-Find
+- BiMap optimization
 
 ---
 
-### meta rsml oa - Meta
+### Meta RSML OA - 4 Coding Problems - Meta
 
 - **Date**: 2026-01-25
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162571-1-1.html)
-- **Position**: RSML (Research Scientist ML)
-- **Round**: OA (70min, 4 questions)
+- **Position**: Research Scientist ML
+- **Round**: Online Assessment (70 min, 4 questions)
 
-**Content Summary**:
-> 1. Count difference between uppercase and lowercase letters in string
-> 2. Scooter problem: Start at 0, reach target, pick up scooters (ride 10 units each), calculate total scooter distance
-> 3. Matrix operations: swap rows/columns, reverse, rotate clockwise
-> 4. Reconstruct travel path from photo pairs showing consecutive locations
+#### Questions Asked
+
+**Coding Problems**:
+
+1. **String Case Counter** (Easy)
+   - Calculate difference between uppercase and lowercase letter count in string
+
+2. **Scooter Path Optimization** (Medium - Greedy)
+   - Start at 0, target at position `target`
+   - Scooters along path, each travels 10 units
+   - Walk to nearest scooter → ride until empty → repeat
+   - Return: total distance traveled by scooter
+
+3. **Matrix Operations** (Medium - Implementation)
+   - Apply series of operations: swap rows/cols, reverse rows/cols, rotate clockwise
+   - Return final matrix state
+
+4. **Photo Path Reconstruction** (Medium - Graph/Eulerian)
+   - Photos as pairs: `[[1,2], [3,2], [4,3]]`
+   - Each shows two adjacent stops (order unknown)
+   - Reconstruct path: `[1,2,3,4]` (either direction valid)
+   - Algorithm: Eulerian path reconstruction
+
+#### Tips & Insights
+
+> - 70 minutes for 4 questions - manage time carefully
+> - Questions range Easy to Medium
+> - Path reconstruction is essentially Eulerian path problem
 
 **Key Topics**:
 - String manipulation
 - Greedy algorithms
 - Matrix operations
-- Graph reconstruction
+- Graph traversal
+- Eulerian path
 
 ---
 
-### 人类学全新Code Signal OA (ChatBox Service) - Anthropic
+### Anthropic CodeSignal OA - ChatBot Service - Anthropic
 
 - **Date**: 2026-01-25
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162544-1-1.html)
 - **Round**: CodeSignal OA
 
-**Content Summary**:
-> - New ChatBox Service problem with 4 levels
-> - All 4 level instructions visible from start (unlike previous OAs)
-> - First time with algorithm performance requirements
-> - Previous OA types: banking system, employee management system
+#### Questions Asked
+
+**Coding Problem - ChatBot Service** (NEW question type):
+- 4 levels, all instructions visible upfront (unlike previous OAs)
+- **First time with performance requirements** (previous OAs only tested correctness)
+- Long problem description
+- OP scored 3/4 levels perfect
+
+**Key difference from old format**:
+- Old: Banking system, employee management - see one level at a time
+- New: All 4 levels visible, algorithm efficiency matters
+
+#### Tips & Insights
+
+> - OP has complete 4-question solution available for exchange
+> - Prepared test framework with dozens of test cases using Claude
+> - Looking to exchange for OpenAI/xAI Research Scientist interview questions
+> - Contact: pass.our.coding at gmail
+
+#### Community Discussion
+
+> - This is a **new question format** for Anthropic
+> - Multiple users interested in exchanging interview questions
+> - Questions about whether this is for ML or SDE role
 
 **Key Topics**:
-- System implementation (multi-level)
+- System design coding
+- Chat service implementation
 - Performance optimization
-- CodeSignal platform
+- Multi-level OA
 
 ---
 
-### Amazon SDE 2026 Summer Intern OA - Amazon
+### Amazon SDE Intern OA - Amazon
 
 - **Date**: 2026-01-25
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162520-1-1.html)
-- **Position**: SDE Intern
-- **Round**: OA (70min, 2 questions)
+- **Position**: 2026 Summer Intern
+- **Round**: Online Assessment (70 min, 2 questions)
 
-**Content Summary**:
-> - 2 coding questions in 70 minutes
-> - Received 12/16/2025
+#### Questions Asked
+
+**Coding Problems**:
+- 2 coding questions (screenshots in original post)
+- 70 minute time limit
+- Received 12/16/2025
+
+#### Tips & Insights
+
+> - Limited details - check source for screenshots of actual problems
 
 **Key Topics**:
-- Standard OA format
-- Time-constrained coding
+- Amazon OA format
+- Intern interview
 
 ---
 
-### Meta VO - Meta
+### Meta VO - LC 1199 + SD + AI Coding - Meta
 
 - **Date**: 2026-01-25
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162453-1-1.html)
+- **Position**: Research Scientist ML (New Grad PhD)
 - **Round**: Virtual Onsite
 
-**Content Summary**:
-> - Coding: LC 121 variant (Best Time to Buy and Sell Stock)
-> - System Design: Detect weapon in posts
-> - AI Coding: Maximum unique string
-> - Result: Passed interview but rejected at HC
+#### Questions Asked
+
+**Coding Problem**:
+- LC 1199 variant (利口 亿而已 已久久)
+
+**System Design**:
+- Design weapon detection system for posts
+
+**AI Coding**:
+- Maximum unique string problem
+
+#### Tips & Insights
+
+> - Interview felt good but rejected at HC stage
+> - Reason for rejection unclear
+
+#### Community Discussion
+
+> - Confirmed: This is RS ML position
+> - Phone screening was skipped - only did 4-question OA before onsite
+> - Few new grad PhD面经 posted recently - unclear if actively hiring
 
 **Key Topics**:
-- LC 121 (股票买卖)
-- Content moderation system design
-- String algorithms
+- LC 1199
+- Content moderation system
+- AI coding round
 
 ---
 
-### xAI 4小时take-home project - xAI
-
-- **Date**: 2026-01-24
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162427-1-1.html)
-- **Round**: Take-home (4 hours)
-
-**Content Summary**:
-> 7 known prompt topics: Twitter insight (backend/MLE), Android app, Grok search, Frontend, Data analysis, RAG
-
-**Key Topics**:
-- Take-home project
-- Full-stack implementation
-
----
-
-### Google 挂经 - Google
+### Google R2 挂经 - Graph BFS - Google
 
 - **Date**: 2026-01-24
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162426-1-1.html)
 - **Position**: New Grad
-- **Round**: R2
+- **Round**: R2 (Two rounds)
 
-**Content Summary**:
-> - Round 1: Graph problem, BFS, follow-up on optimization (union-find or bimap)
-> - Round 2: Quick coding, 3D extension, BFS vs DFS discussion
-> - Result: Rejected
+#### Questions Asked
+
+**Round 1** (Asian/Chinese interviewer):
+- Graph problem - build graph + BFS
+- Had a typo in BFS, interviewer pointed it out
+- Follow-up: Can you optimize the graph building?
+  - OP answered: Union-Find
+  - Better answer: BiMap based on index
+
+**Round 2** (White male interviewer):
+- Coding - solved quickly
+- Follow-up: How would you extend to 3D?
+- Follow-up: Why BFS instead of DFS? What can BFS optimize?
+
+#### Tips & Insights
+
+> - Rejected 1 week later via phone call from Michigan office
+> - No specific feedback given, can reapply after December
+> - Even with good R2 performance, no additional interview offered
+
+#### Community Discussion
+
+> - "现在真是太难了" - Market is very difficult
+> - Phone call came without scheduling beforehand
 
 **Key Topics**:
-- Graph algorithms
-- BFS/DFS
+- Graph construction
+- BFS vs DFS tradeoffs
 - Union-Find
+- 3D extension
 
 ---
 
-### Meta phone screen 面经 - Meta
+### Meta Phone Screen - LC 973 + LC 674 Variant - Meta
 
 - **Date**: 2026-01-24
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162410-1-1.html)
-- **Round**: Phone Screen (45min)
+- **Round**: Phone Screen (45 min total)
 
-**Content Summary**:
-> - LC 973 (K Closest Points) - heap solution required
-> - LC 643 variant
-> - Result: Passed
+#### Questions Asked
+
+**Format**: 5 min intro + 35 min coding (2 problems) + 5 min questions
+
+**Problem 1**: LC 973 - K Closest Points to Origin
+- Interviewer required heap solution
+- Quick select not required
+
+**Problem 2**: LC 3 variant (留思三)
+
+#### Tips & Insights
+
+> - Passed and preparing for onsite
+> - 35 minutes for 2 coding problems
 
 **Key Topics**:
-- Heap/Priority Queue
-- LC 973, LC 643
+- Heap
+- K closest points
+- Two pointers/sliding window
 
 ---
 
-### Google Early Career VO - Google
+### xAI Take-Home Project - 7 Prompts - xAI
+
+- **Date**: 2026-01-24
+- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162427-1-1.html)
+- **Position**: Software Engineer
+- **Round**: Take-Home (4 hours)
+
+#### Questions Asked
+
+**7 Known Prompt Topics**:
+1. Twitter Insight Platform - Backend
+2. Twitter Insight Platform - MLE
+3. Android App
+4. Grok Search
+5. Frontend
+6. Data Analysis
+7. RAG (Retrieval-Augmented Generation)
+
+#### Tips & Insights
+
+> - 4-hour time limit is strict
+> - "全程vibe coding 不然根本写不完" - AI assistance essentially required
+> - Results come ~2 weeks after submission
+
+#### Community Discussion
+
+> - **Success case confirmed**: Passed using "vibe coding" (AI assistance)
+> - Completed overnight after receiving prompt
+> - Evaluation criteria unclear
+
+**Key Topics**:
+- Take-home project
+- AI-assisted coding
+- Full-stack development
+- RAG systems
+
+---
+
+### Google Early Career R1 - LC 2386 K-Sum - Google
+
+- **Date**: 2026-01-21
+- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162019-1-1.html)
+- **Position**: Early Career General Hire
+- **Round**: R1 Coding + BQ
+
+#### Questions Asked
+
+**Coding Problem** - LC 2386 variant (Hard):
+- Given distinct objects with non-negative weights
+- Return k subsets with sum of weights in decreasing order
+- OP wrote brute force, couldn't implement max-heap solution
+
+**Behavioral Questions**:
+- How did you resolve uncooperative colleagues?
+- What did you do without a clear solution? What impact?
+- Out of expectations situations at work?
+- How did you apply new learnings to work?
+- When you didn't reach your goal - why and what did you learn?
+
+#### Tips & Insights
+
+> - This is from LeetCode Weekly Contest 307 - quite difficult
+> - BQ interviewer didn't review resume beforehand
+> - Interviewer rephrases your answers and takes notes
+> - If STAR is incomplete, will ask follow-ups
+> - Results came in 3 days
+
+#### Community Discussion
+
+> - "307周赛啊，有点变态了" - This is a hard contest problem
+> - Non-negative condition reduces difficulty slightly
+
+**Key Topics**:
+- K-Sum problem
+- Max heap
+- STAR format BQ
+
+---
+
+### Google Early Career VO - Pi Index Matching - Google
 
 - **Date**: 2026-01-23
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162322-1-1.html)
 - **Position**: Early Career
 - **Round**: Virtual Onsite
 
-**Content Summary**:
-> - Meeting Room II variant
-> - Pi digit matching: find indexes where i = pi[i]
+#### Questions Asked
+
+**Problem 1**: Meeting Room II (LC 253)
+
+**Problem 2**: Pi Index Matching
+- Given Pi as string: `pi = "314159265359"`
+- Return list of indexes where `i == pi[i]` (1-based)
+- For multi-digit indexes: `i = 456` matches if `pi[454]='4', pi[455]='5', pi[456]='6'`
+
+#### Tips & Insights
+
+> - Unique string matching problem involving Pi digits
+> - Need to handle multi-digit index matching
 
 **Key Topics**:
 - String matching
+- Index manipulation
 - Meeting Room II
 
 ---
 
-### Meta PE 店面 - Meta
+### Meta Phone Screen - List Diff + Monotonic Subarray - Meta
+
+- **Date**: 2026-01-25
+- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162204-1-1.html)
+- **Round**: Phone Screen
+
+#### Questions Asked
+
+**Behavioral** (15 min):
+- How do you handle conflict?
+- How do you handle cross-org collaboration?
+
+**Problem 1**: List Difference
+- Given two lists, find elements in first list but not in second
+- Preserve original order
+
+**Problem 2**: LC 674 Variant - Longest Monotonic Subarray with One Break
+- Find longest subarray that is monotonically increasing
+- **Allow at most one "break"** (one element smaller than previous)
+- Example: `[1,3,5,2,4,6]` → break at 2, can join `[1,3,5]` and `[2,4,6]`, length = 6
+
+#### Tips & Insights
+
+> - Passed within hours
+> - "感谢国人大哥高抬贵手" - Chinese interviewer was helpful
+
+#### Community Discussion
+
+> - Clarification: Left side doesn't need to be entirely less than right side after break
+> - The "break" just means one element is smaller than its predecessor
+
+**Key Topics**:
+- Set operations
+- Monotonic arrays
+- DP with constraint
+
+---
+
+### Meta PE Phone Screen - LC 825 + Top K Words - Meta
 
 - **Date**: 2026-01-21
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162101-1-1.html)
 - **Position**: Production Engineer
 - **Round**: Phone Screen
 
-**Content Summary**:
-> - Coding: LC 825 (Friend Request)
-> - Top N frequent words from file
-> - Troubleshooting: Website down, disk full - deep dive debugging
+#### Questions Asked
+
+**Coding Problems**:
+1. LC 825 - Friends Of Appropriate Ages
+2. Top N Frequent Words from File
+   - Read from file (file not provided, code cannot run)
+
+**Troubleshooting**:
+- Website is down - step by step debugging
+- Root cause: Disk full
+- Deep dive questioning - interviewer keeps digging deeper
+
+#### Tips & Insights
+
+> - PE interviews include troubleshooting scenarios
+> - Be prepared to debug production issues systematically
 
 **Key Topics**:
 - LC 825
-- Frequency counting
-- System troubleshooting
+- File processing
+- Production troubleshooting
+- Disk space issues
 
 ---
 
-### xAI 15分钟screening + 4小时take-home - xAI
+### xAI Phone Screening + Take-Home - xAI
 
 - **Date**: 2026-01-21
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162077-1-1.html)
-- **Round**: Screening + Take-home
+- **Round**: Phone Screening (15 min) + Take-Home
 
-**Content Summary**:
-> Screening questions: Self-intro, role preference, location/RTO, status
-> Take-home: 4-hour CodeSignal, 7 prompts to choose from
+#### Questions Asked
+
+**Phone Screening** (15 min):
+- Recruiter introduces process
+- Self-introduction
+- What role do you want? Why?
+- Location, RTO 5 days ok?, visa status
+- Reverse questions
+
+**Note**: Did NOT ask "challenging project" question (commonly reported elsewhere)
+
+**Take-Home**: 4-hour CodeSignal, 7 prompts to choose from
+
+#### Tips & Insights
+
+> - Screening is quick (15 min) and straightforward
+> - "Challenging project" question may not always be asked
 
 **Key Topics**:
-- Phone screening
-- Take-home project
+- xAI interview process
+- Take-home format
 
 ---
 
-### xAI Exceptional Engineer Take-home - xAI
+### xAI Exceptional Engineer Take-Home - xAI
 
 - **Date**: 2026-01-21
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162069-1-1.html)
-- **Position**: Junior SWE
-- **Round**: Take-home (4 hours)
+- **Position**: Junior SWE (Exceptional Engineer)
+- **Round**: Take-Home (4 hours)
 
-**Content Summary**:
-> - 7 prompts (frontend/backend/ML), 2 weeks to start, 4 hours once started
-> - Recommend using AI (Claude Code/Gemini) to complete
-> - Need demo video within 24 hours after submission
-> - Passes directly to SF in-person onsite
+#### Questions Asked
 
-**Key Topics**:
-- Take-home project
-- AI-assisted coding
-- Demo preparation
+**Format**:
+- 4-hour CodeSignal take-home
+- 2 weeks to start, once started only 4 hours
+- 7 prompts: frontend, backend, ML - choose based on strength
+- After submission: 24 hours to upload demo video
 
----
+**Prompts include**:
+- Rate limiter implementation
+- RAG system
+- Various frontend/backend projects
 
-### Google Early Career R1 Coding + BQ - Google
+#### Tips & Insights
 
-- **Date**: 2026-01-21
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162019-1-1.html)
-- **Position**: Early Career
-- **Round**: R1
+> - **AI assistance is essentially required** - impossible to finish otherwise
+> - "边撸狗边看短剧做project" - Relaxed atmosphere, let AI do the work
+> - Recommended: Claude Code or Gemini Code (need subscription)
+> - Total time: ~4h coding + ~4h understanding code & recording demo
+> - "四舍五入为马一龙免费打工一天" - Basically a day of free work for Musk
+> - Compared to weeks of LeetCode prep for other companies, may actually be less effort
 
-**Content Summary**:
-> - Coding: LC 2386 variant (Find K-Sum of Array) - Hard
-> - Given distinct objects with weights, return k subsets with sum in decreasing order
-> - Wrote brute force, couldn't complete max-heap solution
+#### Community Discussion
 
-**Key Topics**:
-- LC 2386 (Hard)
-- Max-heap
-- Subset sum
-
----
-
-### Google NG R1 Early Career - Google
-
-- **Date**: 2026-01-21
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162002-1-1.html)
-- **Position**: New Grad
-- **Round**: R1
-
-**Content Summary**:
-> - Array doubled and shuffled, find original array
-> - Similar to LC 2007
-> - Follow-up: Write inverse function
+> - Prompts are vague requirements with freedom in implementation
+> - Some prompts have unfamiliar SWE concepts
+> - Just make sure features work, then understand code for demo
+> - Passing leads directly to SF in-person onsite
 
 **Key Topics**:
-- LC 2007
-- Array manipulation
-
----
-
-### Meta VO (AI Coding with GPT-5) - Meta
-
-- **Date**: 2026-01-20
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161950-1-1.html)
-- **Round**: Virtual Onsite
-
-**Content Summary**:
-> - Coding 1: LC 63 variant
-> - Coding 2: LC 199 variant (view from both sides)
-> - AI Coding: Maze with BFS, complex OOP structure, can now use GPT-5
-> - SD: Food ordering + delivery system
-
-**Key Topics**:
-- LC 63, LC 199
-- BFS/Maze
-- AI-assisted coding
-
----
-
-### Google 26NG R1 - Google
-
-- **Date**: 2026-01-20
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161948-1-1.html)
-- **Position**: New Grad
-- **Round**: R1
-
-**Content Summary**:
-> - BFS similar to Rotten Orange: Matrix with taxis, find shortest distance from each cell to any taxi
-> - Follow-up: What if taxis go online/offline randomly? (DFS + heap)
-
-**Key Topics**:
-- BFS
-- Multi-source shortest path
-- Dynamic updates
-
----
-
-### Databricks Fibonacci Tree - Databricks
-
-- **Date**: 2026-01-20
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161944-1-1.html)
-- **Round**: Interview
-
-**Content Summary**:
-> - k-order Fibonacci tree with preorder numbering
-> - Find path between two nodes a and b
-> - Solution: Precompute tree sizes, locate nodes in subtrees, find LCA
-> - Complexity: O(k) time and space
-
-**Key Topics**:
-- Fibonacci tree
-- LCA
-- Tree traversal
-
----
-
-### Google Coding Round 2 Onsite NG - Google
-
-- **Date**: 2026-01-20
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161939-1-1.html)
-- **Position**: New Grad
-- **Round**: Onsite R2
-
-**Content Summary**:
-> - LC 778 variant (Swim in Rising Water) - minimize maximum along path
-> - Follow-up: LC 743 variant (Network Delay Time)
-> - Used Dijkstra variant
-
-**Key Topics**:
-- LC 778, LC 743
-- Dijkstra
-- Graph shortest path
-
----
-
-### Google Coding Round 1 Onsite NG - Google
-
-- **Date**: 2026-01-20
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161938-1-1.html)
-- **Position**: New Grad
-- **Round**: Onsite R1
-
-**Content Summary**:
-> - LC 834 (Sum of Distances in Tree)
-> - Baseline O(n^2), optimal O(n) with reroot DP
-> - Two DFS: post-order for subtree sizes, pre-order for rerooting
-
-**Key Topics**:
-- LC 834 (Hard)
-- Reroot DP
-- Tree DP
-
----
-
-### 人类学 银行OA挂经 - Anthropic
-
-- **Date**: 2026-01-21
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161877-1-1.html)
-- **Round**: CodeSignal OA
-
-**Content Summary**:
-> - Banking system: Transfer, cashback
-> - Not difficult but stuck on small bug in level 4
-> - Score: 510/600, rejected next day
-
-**Key Topics**:
-- Banking system simulation
-- CodeSignal OA
-
----
-
-### Snowflake Timeline + Coding - Snowflake
-
-- **Date**: 2026-01-19
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161782-1-1.html)
-- **Round**: VO (2 rounds)
-
-**Content Summary**:
-> - Round 1: As Snowflake CEO, find query type that maximizes revenue in k minutes
-> - Round 2: Recipe matching with ingredient list (hash prefix matching)
-> - Follow-ups: O(1) space (sliding window), streaming data
-
-**Key Topics**:
-- Greedy optimization
-- Hash/prefix matching
-- Sliding window
-
----
-
-### Microsoft 挂经 - Microsoft
-
-- **Date**: 2026-01-17
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161620-1-1.html)
-- **Position**: Azure
-- **Round**: Onsite (4 rounds)
-
-**Content Summary**:
-> - Round 1: OOD (unexpected, not prepared)
-> - Round 2: Palindrome number, find next larger palindrome (132→141)
-> - Round 3: Graph with cycle, return distance from each node to cycle (Topological Sort)
-> - Round 4: SD - Ticketmaster
-
-**Key Topics**:
-- OOD
-- Palindrome
-- Topological Sort
-- Graph cycles
-
----
-
-### Microsoft Azure - Microsoft
-
-- **Date**: 2026-01-16
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161522-1-1.html)
-- **Position**: Azure Resource
-- **Round**: VO (4 rounds)
-
-**Content Summary**:
-> - Coding 1: LC 28 + LC 345 follow-up
-> - Coding 2: Rate limiter + 100K QPS follow-up
-> - SD 1: Resource change database with notifications
-> - SD 2: RESTful API for JSON files
-
-**Key Topics**:
-- LC 28, LC 345
+- Vibe coding
+- AI-assisted development
+- Demo video preparation
 - Rate limiter
-- System design
-
----
-
-### 2026 Google NG R1 - Google
-
-- **Date**: 2026-01-20
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161385-1-1.html)
-- **Position**: New Grad
-- **Round**: R1
-
-**Content Summary**:
-> - Subset without duplicates
-> - Follow-up: With duplicates
-> - Important: Ask clarification questions about duplicates
-
-**Key Topics**:
-- Subsets
-- Backtracking
-
----
-
-### Meta 2025 Summer Intern - Meta
-
-- **Date**: 2026-01-15
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161384-1-1.html)
-- **Position**: Intern
-- **Round**: Phone Screen
-
-**Content Summary**:
-> - LC 20, LC 560
-> - 35 minutes, offer next day
-
-**Key Topics**:
-- LC 20, LC 560
-
----
-
-### Tesla Concurrency - Tesla
-
-- **Date**: 2026-01-15
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161379-1-1.html)
-- **Position**: Infra/GPU
-- **Round**: Interview
-
-**Content Summary**:
-> - Start 10 parallel processes, execute on target A or B
-> - Max 1 process per target at a time, maximize utilization
-> - Solution: multiprocessing.Queue with tokens
-
-**Key Topics**:
-- Multiprocessing
-- Concurrency
-- Resource management
-
----
-
-### xAI Onsite - xAI
-
-- **Date**: 2026-01-15
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161376-1-1.html)
-- **Round**: Onsite
-
-**Content Summary**:
-> - Kth element in array
-> - Follow-up: Kth element in each time window of data stream (queue + bucket)
-> - Interviewer said question was based on recent project
-
-**Key Topics**:
-- Kth element
-- Streaming data
-- Time windows
-
----
-
-### xAI Exceptional Software Engineer - xAI
-
-- **Date**: 2026-01-14
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161166-1-1.html)
-- **Round**: Full Loop
-
-**Content Summary**:
-> - OA: Same as reported, need AI tools to complete in time
-> - Coding: Parallelized sort (multithread)
-> - HM: Deep dive on exceptional project
-> - Founder call at end
-
-**Key Topics**:
-- Parallel sorting
-- Multithreading
-
----
-
-### Google 26ng R1 面经 - Google
-
-- **Date**: 2026-01-16
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161103-1-1.html)
-- **Position**: New Grad
-- **Round**: R1
-
-**Content Summary**:
-> - Coding: Find path from (0,0) to (m-1,n-1) minimizing max height (Dijkstra)
-> - Follow-up: Can you use DFS? Time complexity?
-> - BQ: 40 minutes, many questions
-
-**Key Topics**:
-- Dijkstra
-- Path finding
-- Min-max optimization
-
----
-
-### Amazon SDE 26 NG OA - Amazon
-
-- **Date**: 2026-01-13
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161089-1-1.html)
-- **Position**: New Grad
-- **Round**: OA
-
-**Content Summary**:
-> - Q1: Replace '?' to minimize total overhead (greedy)
-> - Q2: Get maximum median (greedy + math, not binary search)
-
-**Key Topics**:
-- Greedy
-- Median optimization
-
----
-
-### Amazon NG SDE 3-round - Amazon
-
-- **Date**: 2026-01-13
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1161083-1-1.html)
-- **Position**: New Grad
-- **Round**: Onsite (3 rounds)
-
-**Content Summary**:
-> - Round 1: Pure BQ (Leadership Principles)
-> - Round 2: Lottery system (k winners with highest probability), course catalog validation
-> - Round 3: Package installer with dependency resolution
-
-**Key Topics**:
-- BFS/DFS
-- Dependency resolution
-- Probability
-
----
-
-### Databricks Fullstack - Databricks
-
-- **Date**: 2026-01-14
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1160994-1-1.html)
-- **Round**: Phone + VO
-
-**Content Summary**:
-> - Phone: File directory encoding cost (DP + string)
-> - VO Coding: Matrix graph BFS with edge cases
-> - VO JS: Client-side fetch with parallel + batch optimization
-
-**Key Topics**:
-- DP
-- BFS
-- JavaScript optimization
-
----
-
-### Databricks Distributed Data System NG - Databricks
-
-- **Date**: 2026-01-10
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1160799-1-1.html)
-- **Position**: New Grad
-- **Round**: Full Loop
-
-**Content Summary**:
-> - Screen: IP CIDR matching (not LC version), follow-up with CIDR input
-> - Algorithm: Tree traversal problem
-> - Coding: SQL query optimization (predicate pushdown)
-> - SD: Single-machine cache design with WAL, lock optimization
-
-**Key Topics**:
-- IP/CIDR
-- SQL optimization
-- Cache design
-- Concurrency
-
----
-
-### Google L5/L6 挂经 - Google
-
-- **Date**: 2026-01-12
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1160791-1-1.html)
-- **Position**: L5/L6
-- **Round**: Technical
-
-**Content Summary**:
-> - Round 1: LC 315 variant (Count Smaller Numbers After Self)
-> - Round 2: XOR problem with prefix XOR, bit manipulation
-> - Failed at Round 2
-
-**Key Topics**:
-- LC 315 (Hard)
-- XOR/Bit manipulation
-- Prefix XOR
-
----
-
-### xAI 挂经 - xAI
-
-- **Date**: 2026-01-10
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1160756-1-1.html)
-- **Round**: Interview
-
-**Content Summary**:
-> - Coding 1: Multithread sorting
-> - Coding 2: KV store
-> - Design: Rate limiter
-
-**Key Topics**:
-- Multithreading
-- KV store
-- Rate limiter
-
----
-
-### Google NG Round 2 - Google
-
-- **Date**: 2026-01-08
-- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1160465-1-1.html)
-- **Position**: New Grad
-- **Round**: R2
-
-**Content Summary**:
-> - Meeting room problem with daily cycle
-> - Follow-up: Optimize for large number of meetings
-
-**Key Topics**:
-- Meeting rooms
-- Interval scheduling
+- RAG
 
 ---

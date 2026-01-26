@@ -1,74 +1,99 @@
 # Anthropic Interview Questions
 
-> Last updated: 2026-01-25
-> Total questions: 4
+> Last updated: 2026-01-26
+> Total questions: 6
 
 ---
 
-### 人类学numpy题
+### NumPy Debugging - NEW Question
 
 - **Date**: 2026-01-26
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162594-1-1.html)
-- **Category**: ML Coding
 - **Round**: CodeSignal OA
+- **Category**: ML Coding
 
-**Content Summary**:
-> - New numpy debugging problem (not seen before)
-> - General coding round: ChatBot Service problem
-> - Anthropic adding new question types
+**Questions**: NumPy debugging - find and fix bugs. NEW question type not seen before.
 
 ---
 
-### 人类学全新Code Signal OA (ChatBox Service)
+### CodeSignal OA - ChatBot Service
 
 - **Date**: 2026-01-25
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162544-1-1.html)
-- **Category**: Coding
 - **Round**: CodeSignal OA
+- **Category**: Coding
 
-**Content Summary**:
-> - ChatBox Service problem with 4 levels
-> - All instructions visible upfront (new format)
-> - Performance requirements (new)
-> - Previous OA types: banking system, employee management
+**Questions**: 4-level ChatBot Service design. New format - all levels visible upfront, performance matters.
 
 ---
 
-### Anthropic 面经一页速刷版 (EM)
+### EM Full Loop - LLM Inference Design
 
 - **Date**: 2026-01-24
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162478-1-1.html)
-- **Category**: ML Design
-- **Position**: Engineering Manager
+- **Position**: General EM
 - **Round**: Full Loop
+- **Category**: ML Design
 
-**Content Summary**:
-> **Key Areas**:
-> - System Design: LLM Inference Pipeline, KV Cache, Batching, Throughput/Latency
-> - Inference Performance: Decode bottleneck, GPU memory vs compute
-> - Safety/Reliability: Guardrails, fallback strategies, uncertainty handling
-> - Culture: Humility, risk awareness, no "hero engineer"
->
-> **EM-specific rounds**:
-> - Execution and Leadership
-> - Technical Presentation
-> - People Management
-> - Design Review (not system design - reviews actual design docs)
-> - Culture Fit
+**Questions**: LLM inference pipeline, KV cache, GPU optimization, batching strategies. Culture fit critical.
 
 ---
 
-### 人类学 RS 面经
+### RS - ML Configuration System
 
 - **Date**: 2026-01-23
 - **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162363-1-1.html)
-- **Category**: ML Coding
 - **Position**: Research Scientist
 - **Round**: Interview
+- **Category**: ML Coding
 
-**Content Summary**:
-> - ML Configuration System: Design flexible config for ML experiments
-> - Parameter sweeps for training runs
-> - Also interviewed at OpenAI RS
+**Questions**: Design ML experiment configuration system for parameter sweeps.
 
 ---
+
+### Phone Screen Prep
+
+- **Date**: 2026-01-22
+- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162131-1-1.html)
+- **Round**: Prep post
+- **Category**: General
+
+**Notes**: User preparing for phone screen, noting interview is "玄学" (mysterious/unpredictable).
+
+---
+
+### VO Coding & Design - Data Batcher
+
+- **Date**: 2026-01-21
+- **Source**: [1point3acres](https://www.1point3acres.com/bbs/thread-1162037-1-1.html)
+- **Round**: Virtual Onsite
+- **Category**: ML Coding
+
+**Questions**: Python coding + design in Google Colab. Likely "data batcher" problem. Can use StackOverflow/Google.
+
+---
+
+## Anthropic Interview Patterns
+
+**CodeSignal OA**:
+- 4 levels, long problem descriptions
+- Types: Banking system, ChatBot service, NumPy debugging
+- Performance requirements added recently
+- New format: all levels visible upfront
+
+**Technical Focus**:
+- LLM inference systems
+- KV cache, batching, GPU optimization
+- System design for ML (not traditional SD)
+- Python proficiency required
+
+**Culture Fit** (Critical):
+- Humility emphasized
+- No "hero engineer" mentality
+- Risk awareness valued
+- "What if model is wrong" > "How smart is model"
+
+**Tips**:
+- Very unpredictable outcomes ("玄学")
+- Can use StackOverflow/Google in some rounds
+- Test screen sharing before video interviews

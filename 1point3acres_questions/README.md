@@ -1,80 +1,70 @@
 # AI Interview Questions (1point3acres)
 
-> Last synced: 2026-01-25 22:30
-> Total questions: 70
+> Last synced: 2026-01-26 10:45
+> Total questions: 24
 
 ## By Category
 
 | Category | Count | Link |
 |----------|-------|------|
-| Coding | 40 | [View](by_category/coding.md) |
-| ML Coding | 6 | [View](by_category/ml_coding.md) |
+| Coding | 14 | [View](by_category/coding.md) |
+| ML Coding | 4 | [View](by_category/ml_coding.md) |
 | ML Concepts | 1 | [View](by_category/ml_concepts.md) |
-| ML Design | 10 | [View](by_category/ml_design.md) |
-| Behaviors | 8 | [View](by_category/behaviors.md) |
+| ML Design | 3 | [View](by_category/ml_design.md) |
+| Behaviors | 2 | [View](by_category/behaviors.md) |
 
 ## By Company
 
 | Company | Count | Link |
 |---------|-------|------|
-| Google | 22 | [View](by_company/google.md) |
-| Meta | 9 | [View](by_company/meta.md) |
-| Anthropic | 9 | [View](by_company/anthropic.md) |
-| xAI | 9 | [View](by_company/xai.md) |
-| Amazon | 6 | [View](by_company/amazon.md) |
-| OpenAI | 5 | [View](by_company/openai.md) |
-| Databricks | 4 | [View](by_company/databricks.md) |
-| Microsoft | 3 | [View](by_company/microsoft.md) |
-| Other | 3 | [View](by_company/other.md) |
+| Google | 6 | [View](by_company/google.md) |
+| Meta | 5 | [View](by_company/meta.md) |
+| Anthropic | 6 | [View](by_company/anthropic.md) |
+| xAI | 4 | [View](by_company/xai.md) |
+| OpenAI | 3 | [View](by_company/openai.md) |
+| Amazon | 1 | [View](by_company/amazon.md) |
 
-## Recent Additions (Page 3-10)
+## Recent Additions
 
-- [2026-01-21] Meta PE 店面 - Meta (Coding)
-- [2026-01-21] xAI Screening + Take-home - xAI (Coding)
-- [2026-01-21] xAI Exceptional Engineer Take-home - xAI (Coding)
-- [2026-01-21] Google Early Career R1 - Google (Coding)
-- [2026-01-21] Google SWE BQ - Google (Behaviors)
-- [2026-01-20] Meta VO with GPT-5 - Meta (Coding)
-- [2026-01-20] Google 26NG R1 - Google (Coding)
-- [2026-01-20] Databricks Fibonacci Tree - Databricks (Coding)
-- [2026-01-20] Google Coding R1/R2 Onsite - Google (Coding)
-- [2026-01-20] Meta/Google BQ - Meta/Google (Behaviors)
-- [2026-01-19] Snowflake Coding - Snowflake (Coding)
-- [2026-01-17] Microsoft Azure - Microsoft (Coding)
-- [2026-01-16] Google VO标准 - Google (Coding)
-- [2026-01-15] xAI Onsite - xAI (Coding)
-- [2026-01-15] Tesla Concurrency - Tesla (Coding)
-- [2026-01-14] xAI Full Loop - xAI (Coding)
-- [2026-01-14] Amazon AGI Labs - Amazon (ML Design)
-- [2026-01-14] OpenAI SD新题 - OpenAI (ML Design)
-- [2026-01-13] Google L6 面试 - Google (ML Design)
-- [2026-01-13] Amazon SDE OA/Onsite - Amazon (Coding)
-- [2026-01-10] Databricks DDS - Databricks (Coding)
-- [2026-01-10] xAI 挂经 - xAI (Coding)
+- [2026-01-26] OpenAI SD Prompt - OpenAI (ML Design)
+- [2026-01-26] Google Early Career R1 - Google (Coding)
+- [2026-01-26] Anthropic NumPy Debugging - Anthropic (ML Coding)
+- [2026-01-25] Meta RSML OA - Meta (Coding)
+- [2026-01-25] Anthropic ChatBot Service OA - Anthropic (Coding)
+- [2026-01-25] Amazon SDE Intern OA - Amazon (Coding)
+- [2026-01-25] Meta VO - Meta (Coding)
+- [2026-01-24] Anthropic EM Full Loop - Anthropic (ML Design)
+- [2026-01-24] xAI Take-Home 7 Prompts - xAI (Coding)
+- [2026-01-24] Google R2 挂经 - Google (Coding)
 
 ## Key Insights
 
 ### Company Patterns
 
-**Google**: Heavy on BFS/DFS, graph algorithms, tree problems. BQ is thorough (30-40 min). R1 = Coding + BQ, R2 = More coding.
+**Google**: Tree/graph problems, BFS/DFS common. BQ follows STAR format with deep follow-ups. R1 = Coding + BQ. Results in ~1 week.
 
-**Meta**: LC medium-hard, AI coding round now supports GPT-5. BQ focuses on ambiguity and conflict.
+**Meta**: LC Medium-Hard, 2 problems in 45 min phone screen. AI coding round available for RS roles. Quick turnaround (hours to same day).
 
-**Anthropic**: CodeSignal OA (banking, chatbot systems), SD focuses on LLM inference, KV cache, GPU optimization. Culture fit is critical.
+**Anthropic**: CodeSignal OA with new formats (ChatBot service, NumPy debugging). Heavy focus on LLM inference, KV cache, GPU optimization. Culture fit critical - humility valued.
 
-**xAI**: 4-hour take-home (7 prompts), AI tools encouraged. Onsite is fast-paced. Multithreading questions common.
+**xAI**: 4-hour take-home with 7 prompt options. AI assistance allowed/expected. Demo video required. Fast process, RTO 5 days required.
 
-**Amazon**: OA + LP-heavy BQ. Aurora/AGI teams ask deep storage/ML internals.
-
-**Databricks**: IP/CIDR, SQL optimization, cache design with concurrency. Full-stack roles have JS optimization.
+**OpenAI**: Generic SD prompts now (can't predict questions). Dedicated Linear Algebra & Backprop round for some roles.
 
 ### Hot Topics (Jan 2026)
 
-1. **AI-Assisted Coding**: Meta now offers GPT-5 in AI coding rounds
-2. **Take-home Projects**: xAI, Anthropic use 4-hour timed projects
-3. **LLM System Design**: Inference pipelines, KV cache, batching
-4. **Concurrency**: Multithread sorting, rate limiters, resource management
-5. **Tree DP**: Reroot DP (LC 834), LCA variants
+1. **AI-Assisted Interviews**: xAI allows AI coding tools, Meta offers GPT-5 in AI coding rounds
+2. **LLM System Design**: Inference pipelines, KV cache, batching strategies
+3. **New OA Formats**: Anthropic added performance requirements, all levels visible
+4. **Take-Home Projects**: xAI's 4-hour format with demo video
+
+## Format Update (v2)
+
+Each entry now includes:
+- **Concrete questions** with exact problem descriptions
+- **Community discussion** highlights from replies
+- **Tips & insights** from original posters
+- **Algorithm hints** where applicable
 
 ## Usage
 
