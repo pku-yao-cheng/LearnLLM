@@ -12,6 +12,7 @@ LearnLLM/
 │   └── keynotes/     # Topic-specific keynotes
 ├── projects/         # Coding challenge solutions
 ├── research/         # Research papers and notes
+│   └── code-llm/     # Code LLM research (papers, trends)
 └── resume/           # Resume materials
 ```
 
@@ -49,11 +50,22 @@ LearnLLM/
 
 Note: Pushing to Notion has limitations - headings become bold, dividers become unicode lines.
 
-## Research Papers
+## Research
 
-- Papers are stored in `research/code-llm-2025/papers/`
-- Use `/code-llm-trends` skill to track latest developments
-- When referencing papers, include arxiv ID or publication venue
+Research materials are organized in `research/`:
+```
+research/
+└── code-llm/
+    ├── README.md        # Navigation
+    ├── PAPERS.md        # Paper references with priorities
+    ├── INDUSTRY.md      # Products, models, tools
+    ├── RESEARCHERS.md   # Key people to follow
+    ├── papers/          # PDF collection
+    └── trends/          # Monthly snapshots
+```
+
+- Use `/code-llm-trends` to generate monthly trend updates
+- When referencing papers, include arXiv ID or publication venue
 
 ## Algorithms Directory
 
