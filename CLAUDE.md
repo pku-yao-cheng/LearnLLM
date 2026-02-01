@@ -2,6 +2,8 @@
 
 This repository contains LLM interview preparation materials, algorithm implementations, and research notes.
 
+> **Note:** Code LLM research has moved to `/Users/yaocheng/Coding/Claude/research/code-llm/`. Use that location for papers, trends, and the learning journal.
+
 ## Project Structure
 
 ```
@@ -61,10 +63,31 @@ research/
     ├── INDUSTRY.md      # Products, models, tools
     ├── RESEARCHERS.md   # Key people to follow
     ├── papers/          # PDF collection
-    └── trends/          # Monthly snapshots
+    ├── trends/          # Monthly snapshots
+    └── journal/         # Daily learning journal
+        ├── README.md    # How to use the journal
+        ├── TEMPLATES.md # Entry templates
+        └── YYYY-MM/     # Monthly folders with weekly files
+            └── WXX.md   # Weekly journal (e.g., W05.md)
 ```
 
-- Use `/code-llm-trends` to generate monthly trend updates
+### Research Skills
+
+| Skill | Purpose | Usage |
+|-------|---------|-------|
+| `/code-llm-trends` | Generate monthly trend reports | Industry overview, model releases, benchmarks |
+| `/learning-journal` | Log daily learning entries | Papers read, insights, questions, resources |
+
+### Daily Learning Journal
+
+Use `/learning-journal` after research sessions to capture:
+- Papers read (with status and rating)
+- Key insights (specific, actionable)
+- Questions for follow-up
+- Links and resources
+
+Journal entries are organized by week in `journal/YYYY-MM/WXX.md` files.
+
 - When referencing papers, include arXiv ID or publication venue
 
 ## Algorithms Directory
