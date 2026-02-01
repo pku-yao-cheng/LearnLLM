@@ -2,7 +2,7 @@
 
 This repository contains LLM interview preparation materials, algorithm implementations, and research notes.
 
-> **Note:** Code LLM research has moved to `/Users/yaocheng/Coding/Claude/research/code-llm/`. Use that location for papers, trends, and the learning journal.
+> **Note:** Code LLM research has moved to `/Users/yaocheng/Coding/Claude/research/code-llm-research/`. Use that location for papers, trends, and the learning journal.
 
 ## Project Structure
 
