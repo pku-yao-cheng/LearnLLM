@@ -13,8 +13,6 @@ LearnLLM/
 │   ├── answers/      # Daily evaluation answers
 │   └── keynotes/     # Topic-specific keynotes
 ├── projects/         # Coding challenge solutions
-├── research/         # Research papers and notes
-│   └── code-llm/     # Code LLM research (papers, trends)
 └── resume/           # Resume materials
 ```
 
@@ -51,44 +49,6 @@ LearnLLM/
 ```
 
 Note: Pushing to Notion has limitations - headings become bold, dividers become unicode lines.
-
-## Research
-
-Research materials are organized in `research/`:
-```
-research/
-└── code-llm/
-    ├── README.md        # Navigation
-    ├── PAPERS.md        # Paper references with priorities
-    ├── INDUSTRY.md      # Products, models, tools
-    ├── RESEARCHERS.md   # Key people to follow
-    ├── papers/          # PDF collection
-    ├── trends/          # Monthly snapshots
-    └── journal/         # Daily learning journal
-        ├── README.md    # How to use the journal
-        ├── TEMPLATES.md # Entry templates
-        └── YYYY-MM/     # Monthly folders with weekly files
-            └── WXX.md   # Weekly journal (e.g., W05.md)
-```
-
-### Research Skills
-
-| Skill | Purpose | Usage |
-|-------|---------|-------|
-| `/code-llm-trends` | Generate monthly trend reports | Industry overview, model releases, benchmarks |
-| `/learning-journal` | Log daily learning entries | Papers read, insights, questions, resources |
-
-### Daily Learning Journal
-
-Use `/learning-journal` after research sessions to capture:
-- Papers read (with status and rating)
-- Key insights (specific, actionable)
-- Questions for follow-up
-- Links and resources
-
-Journal entries are organized by week in `journal/YYYY-MM/WXX.md` files.
-
-- When referencing papers, include arXiv ID or publication venue
 
 ## Algorithms Directory
 
